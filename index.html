@@ -7,321 +7,671 @@
 <meta name="description" content="以法遵為盾，以策略為矛——資安策略規劃師互動式作品集">
 <style>
 :root{
-  --bg1:#060913; --bg2:#0D1326;
-  --blue:#00A8FF; --blue-d:#00539B; --purple:#9D4EDD; --purple-d:#7B2CBF;
-  --red:#FF2A55; --text:#F0F4F8; --muted:#94A3B8;
-  --glass:rgba(18,26,52,.55); --line:rgba(0,168,255,.25);
+  --bg:#F4F8FF; --card:#FFFFFF;
+  --navy:#071352; --navy2:#0B2A9A;
+  --blue:#00539B; --bright:#1E7BFF; --cyan:#00A8FF;
+  --red:#E5214A; --text:#0F1B3D; --muted:#5B6B8C;
+  --line:rgba(0,83,155,.16); --shadow:0 8px 30px rgba(10,50,130,.08);
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
 body{
   font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;
-  color:var(--text);background:linear-gradient(160deg,var(--bg1),var(--bg2)) fixed;
-  min-height:100vh;line-height:1.7;overflow-x:hidden;
+  color:var(--text);background:var(--bg);min-height:100vh;line-height:1.8;overflow-x:hidden;
 }
 #bg{position:fixed;inset:0;z-index:0;pointer-events:none}
-a{color:var(--blue)}
+a{color:var(--bright)}
 /* NAV */
-header{position:fixed;top:0;left:0;right:0;z-index:50;background:rgba(6,9,19,.78);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+header{position:fixed;top:0;left:0;right:0;z-index:50;background:rgba(255,255,255,.88);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
 .nav{max-width:1120px;margin:0 auto;display:flex;align-items:center;gap:16px;padding:10px 16px}
-.logo{font-weight:800;letter-spacing:2px;color:var(--blue);text-shadow:0 0 12px rgba(0,168,255,.7);white-space:nowrap;font-size:15px}
+.logo{font-weight:800;letter-spacing:2px;color:var(--blue);white-space:nowrap;font-size:15px;display:flex;align-items:center;gap:8px}
+.logo i{width:10px;height:10px;border-radius:50%;background:var(--bright);box-shadow:0 0 0 4px rgba(30,123,255,.18)}
 .tabs{display:flex;gap:6px;overflow-x:auto;flex:1;scrollbar-width:none}
 .tabs::-webkit-scrollbar{display:none}
 .tab{background:none;border:1px solid transparent;color:var(--muted);padding:8px 14px;border-radius:8px;cursor:pointer;font-size:14px;white-space:nowrap;transition:.25s;font-family:inherit}
-.tab:hover{color:var(--text);border-color:var(--line)}
-.tab.active{color:var(--text);border-color:var(--blue);background:rgba(0,168,255,.12);box-shadow:0 0 14px rgba(0,168,255,.35)}
-main{position:relative;z-index:1;max-width:1120px;margin:0 auto;padding:96px 16px 60px}
+.tab:hover{color:var(--blue);background:rgba(30,123,255,.06)}
+.tab.active{color:#fff;background:linear-gradient(135deg,var(--blue),var(--bright));box-shadow:0 4px 14px rgba(30,123,255,.35)}
+main{position:relative;z-index:1;max-width:1120px;margin:0 auto;padding:10px 16px 60px}
 .page{display:none;animation:fade .5s}
 .page.active{display:block}
 @keyframes fade{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
-/* common */
-.glass{background:var(--glass);backdrop-filter:blur(12px);border:1px solid var(--line);border-radius:16px;padding:22px;box-shadow:0 0 0 1px rgba(255,255,255,.02) inset,0 10px 40px rgba(0,0,0,.35)}
+/* banner */
+.banner{position:relative;overflow:hidden;border-radius:22px;padding:clamp(28px,5vw,56px);color:#fff;background:linear-gradient(135deg,var(--navy) 0%,var(--navy2) 55%,#1E7BFF 120%);box-shadow:0 18px 50px rgba(10,40,140,.28);margin-top:14px}
+.banner>*{position:relative;z-index:1}
+.banner svg.lines{position:absolute;inset:0;width:100%;height:100%;z-index:0;opacity:.9}
+.banner svg .tr{fill:none;stroke:rgba(120,190,255,.45);stroke-width:1.3}
+.banner svg .fl{fill:none;stroke:#7fd0ff;stroke-width:1.8;stroke-dasharray:60 340;animation:flow 6s linear infinite}
+.banner svg .fl.b{animation-duration:9s;animation-delay:-3s;stroke:#a9c8ff}
+.banner svg circle{fill:#bfe6ff}
+@keyframes flow{to{stroke-dashoffset:-400}}
+.eyebrow{font-size:12px;letter-spacing:3px;color:#8fd3ff;text-transform:uppercase;margin-bottom:10px}
 h1{font-size:clamp(26px,5vw,46px);line-height:1.25}
-h2{font-size:clamp(20px,3vw,28px);margin-bottom:6px}
+h2{font-size:clamp(20px,3vw,28px)}
 h3{font-size:18px;margin-bottom:6px}
-.grad{background:linear-gradient(90deg,var(--blue),var(--purple));-webkit-background-clip:text;background-clip:text;color:transparent}
-.eyebrow{font-size:12px;letter-spacing:3px;color:var(--blue);text-transform:uppercase;margin-bottom:8px}
-.sub{color:var(--muted)}
-.section{margin-top:40px}
-.section>h2::before{content:"// ";color:var(--purple)}
-.tag{display:inline-block;font-size:12px;padding:3px 10px;border-radius:99px;border:1px solid var(--line);color:var(--blue);background:rgba(0,168,255,.08);margin:3px 4px 0 0}
-.tag.p{color:#c9a0ff;border-color:rgba(157,78,221,.4);background:rgba(157,78,221,.1)}
-.btn{display:inline-block;padding:10px 20px;border-radius:10px;border:1px solid var(--blue);color:var(--text);text-decoration:none;font-size:14px;background:rgba(0,168,255,.1);transition:.25s;cursor:pointer;font-family:inherit}
-.btn:hover{box-shadow:0 0 18px rgba(0,168,255,.6);transform:translateY(-2px)}
-.btn.alt{border-color:var(--purple);background:rgba(157,78,221,.12)}
-.btn.alt:hover{box-shadow:0 0 18px rgba(157,78,221,.6)}
-.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
-.todo{border:1px dashed var(--purple);color:#c9a0ff;border-radius:6px;padding:0 6px;font-size:.9em}
-/* hero */
-.hero{padding:40px 0 10px}
-.hero p.slogan{margin:14px 0 22px;font-size:clamp(15px,2.2vw,19px);color:var(--muted);max-width:720px}
-.hero .actions{display:flex;flex-wrap:wrap;gap:10px}
-/* timeline */
-.timeline{position:relative;padding-left:26px;display:grid;gap:18px}
-.timeline::before{content:"";position:absolute;left:7px;top:6px;bottom:6px;width:2px;background:linear-gradient(var(--blue),var(--purple))}
-.tl{position:relative}
-.tl::before{content:"";position:absolute;left:-26px;top:22px;width:14px;height:14px;border-radius:50%;background:var(--bg1);border:2px solid var(--blue);box-shadow:0 0 10px var(--blue)}
-.tl .when{font-size:13px;color:var(--blue);letter-spacing:1px}
-.tl ul{margin:8px 0 6px 18px;color:var(--muted);font-size:14.5px}
-/* radar */
-.radar-wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px;align-items:center}
-#radar{width:100%;max-width:380px;margin:auto;display:block}
-/* pillars */
-.flow{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px;margin:24px 0}
-.flow .node{padding:10px 18px;border-radius:99px;border:1px solid var(--blue);background:rgba(0,168,255,.1);font-size:14px;cursor:pointer;transition:.25s;font-family:inherit;color:var(--text)}
-.flow .node.on,.flow .node:hover{background:var(--blue-d);box-shadow:0 0 16px var(--blue)}
-.flow .arrow{color:var(--purple);font-size:20px}
-.quote{font-size:clamp(18px,2.6vw,26px);font-weight:700;border-left:3px solid var(--purple);padding-left:16px;margin:18px 0}
-.pillar{cursor:pointer;transition:.3s;position:relative;overflow:hidden}
-.pillar:hover,.pillar.on{border-color:var(--blue);box-shadow:0 0 26px rgba(0,168,255,.4);transform:translateY(-4px)}
-.pillar .num{font-size:40px;font-weight:800;color:rgba(0,168,255,.2);position:absolute;right:14px;top:4px}
-.pillar .more{max-height:0;overflow:hidden;transition:max-height .4s;color:var(--muted);font-size:14px}
-.pillar.on .more{max-height:300px;margin-top:10px}
-.pillar .hint{font-size:12px;color:var(--purple);margin-top:8px}
+.banner .sub{color:#d6e6ff;margin-top:14px;max-width:720px;font-size:clamp(15px,2.2vw,18px)}
+.banner .quote{color:#fff;border-color:#7fd0ff}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.btn{display:inline-block;padding:10px 20px;border-radius:10px;border:1px solid rgba(255,255,255,.55);color:#fff;text-decoration:none;font-size:14px;background:rgba(255,255,255,.1);transition:.25s;cursor:pointer;font-family:inherit}
+.btn:hover{background:#fff;color:var(--blue);transform:translateY(-2px)}
+.btn.solid{background:#fff;color:var(--blue);border-color:#fff}
+.btn.solid:hover{box-shadow:0 0 22px rgba(160,215,255,.8)}
+.btn.dark{background:linear-gradient(135deg,var(--blue),var(--bright));border-color:transparent;color:#fff}
+.btn.dark:hover{color:#fff;box-shadow:0 8px 22px rgba(30,123,255,.4)}
+/* section */
+.section{margin-top:48px}
+.sec-h{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+.sec-h h2{color:var(--navy)}
+.sec-h::before{content:"";width:34px;height:3px;background:linear-gradient(90deg,var(--bright),var(--cyan));border-radius:3px}
+.sec-sub{color:var(--muted);margin-bottom:18px;font-size:14.5px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px;box-shadow:var(--shadow);position:relative}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
+/* about cards */
+.about .card{padding:28px 26px 24px;overflow:hidden;transition:.3s}
+.about .card:hover{transform:translateY(-4px);border-color:var(--bright);box-shadow:0 14px 36px rgba(30,123,255,.18)}
+.about .card::before{content:"";position:absolute;left:0;top:0;right:0;height:4px;background:linear-gradient(90deg,var(--blue),var(--cyan))}
+.about .num{position:absolute;right:16px;top:8px;font-size:52px;font-weight:800;color:rgba(30,123,255,.09);line-height:1}
+.about h3{color:var(--blue);font-size:20px;margin-bottom:12px;padding-right:44px}
+.about p{color:#2a3858;font-size:15px}
+.about p+p{margin-top:10px}
+.tagline{margin-top:20px;text-align:center;border-radius:18px;padding:34px 20px;color:#fff;background:linear-gradient(135deg,var(--navy),var(--navy2));position:relative;overflow:hidden;box-shadow:0 14px 40px rgba(10,40,140,.25)}
+.tagline::before,.tagline::after{content:"";position:absolute;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,#7fd0ff,transparent)}
+.tagline::before{top:14px}.tagline::after{bottom:14px}
+.tagline b{display:block;font-size:clamp(20px,3.6vw,30px);letter-spacing:2px}
+.tagline span{display:block;margin-top:8px;font-size:clamp(15px,2.4vw,20px);color:#a9d8ff;letter-spacing:1px}
+/* experience */
+.xp .role{font-size:12px;letter-spacing:2px;color:var(--bright);font-weight:700;margin-bottom:4px}
+.xp h3{color:var(--navy)}
+.xp .date{font-size:13px;color:var(--muted);margin-bottom:10px}
+.xp ul{margin:6px 0 0 18px;color:#2a3858;font-size:14.5px}
+.xp ul li{margin-top:4px}
+.xp .lbl{display:inline-block;font-size:12px;font-weight:700;color:var(--blue);background:rgba(30,123,255,.1);padding:1px 10px;border-radius:99px;margin:12px 0 4px}
+.timeline{position:relative;padding-left:26px;display:grid;gap:16px}
+.timeline::before{content:"";position:absolute;left:7px;top:8px;bottom:8px;width:2px;background:linear-gradient(var(--bright),var(--cyan))}
+.timeline .card{padding:20px 22px}
+.timeline .card::before{content:"";position:absolute;left:-26px;top:24px;width:14px;height:14px;border-radius:50%;background:#fff;border:3px solid var(--bright)}
+/* bot */
+.bot{position:relative;margin-top:14px;background:#fff;border:1px solid var(--line);border-radius:22px;padding:22px clamp(16px,3vw,28px);box-shadow:var(--shadow);overflow:hidden}
+.bot::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:linear-gradient(90deg,var(--blue),var(--cyan))}
+.bot-row{display:flex;gap:16px;align-items:flex-start}
+.bot-avatar{position:relative;flex:0 0 72px;width:72px;height:72px;border-radius:20px;background:#EAF3FF;display:grid;place-items:center;animation:bob 3s ease-in-out infinite}
+.bot-avatar svg{width:62px;height:62px}
+.bot-eyes{animation:blinkEye 4s infinite;transform-origin:40px 37px}
+.bot-ant{animation:antGlow 1.6s ease-in-out infinite}
+.bot-online{position:absolute;right:-2px;bottom:-2px;width:16px;height:16px;border-radius:50%;background:#18c98a;border:3px solid #fff}
+@keyframes bob{50%{transform:translateY(-4px)}}
+@keyframes blinkEye{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+@keyframes antGlow{50%{fill:#7fd0ff}}
+.bot-main{flex:1;min-width:0}
+.bot-name{font-size:13px;font-weight:700;color:var(--navy);margin-bottom:8px}
+.bot-name span{font-weight:500;color:#18a974;font-size:12px;margin-left:6px}
+.bot-name span::before{content:"● "}
+.chat{display:flex;flex-direction:column;gap:8px}
+.msg{max-width:min(560px,100%);padding:10px 16px;border-radius:4px 16px 16px 16px;background:#EAF3FF;color:var(--navy);font-size:clamp(15px,2vw,17px);line-height:1.6;animation:pop .3s ease-out;align-self:flex-start}
+.msg.welcome{font-size:clamp(18px,2.6vw,22px);font-weight:700}
+.msg.me{align-self:flex-end;border-radius:16px 4px 16px 16px;background:linear-gradient(135deg,var(--blue),var(--bright));color:#fff}
+.typing{display:inline-flex;gap:5px;padding:14px 16px}
+.typing i{width:7px;height:7px;border-radius:50%;background:var(--bright);animation:dot 1s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes dot{0%,60%,100%{opacity:.25;transform:translateY(0)}30%{opacity:1;transform:translateY(-3px)}}
+@keyframes pop{from{opacity:0;transform:translateY(6px) scale(.98)}to{opacity:1;transform:none}}
+.bot-btns{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px}
+.bot-btn{display:flex;gap:12px;align-items:center;text-align:left;font-family:inherit;cursor:pointer;background:#F7FAFF;border:1px solid var(--line);border-radius:14px;padding:14px 16px;transition:.25s;color:var(--text)}
+.bot-btn:hover{border-color:var(--bright);box-shadow:0 10px 24px rgba(30,123,255,.18);transform:translateY(-2px)}
+.bot-btn.on{background:linear-gradient(135deg,var(--blue),var(--bright));border-color:transparent;color:#fff}
+.bot-btn .n{flex:0 0 34px;height:34px;border-radius:10px;display:grid;place-items:center;font-weight:800;background:#fff;color:var(--bright);border:1px solid var(--line)}
+.bot-btn.on .n{border-color:transparent;color:var(--blue)}
+.bot-btn b{display:block;font-size:16px;line-height:1.4}
+.bot-btn small{display:block;font-size:13px;color:var(--muted);margin-top:2px}
+.bot-btn.on small{color:#d6e6ff}
+@media(max-width:720px){.bot-btns{grid-template-columns:1fr}.bot-avatar{flex-basis:56px;width:56px;height:56px;border-radius:16px}.bot-avatar svg{width:48px;height:48px}}
+/* page2 */
+.flow{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px;margin:26px 0}
+.flow .node{padding:10px 20px;border-radius:99px;border:1px solid var(--bright);background:#fff;font-size:14px;cursor:pointer;transition:.25s;font-family:inherit;color:var(--blue);font-weight:600}
+.flow .node.on,.flow .node:hover{background:linear-gradient(135deg,var(--blue),var(--bright));color:#fff;box-shadow:0 6px 18px rgba(30,123,255,.35)}
+.flow .arrow{color:var(--cyan);font-size:20px}
+.quote{font-size:clamp(18px,2.6vw,26px);font-weight:700;border-left:4px solid var(--bright);padding-left:16px;margin:18px 0;color:var(--navy)}
+.pillar{cursor:pointer;transition:.3s;overflow:hidden}
+.pillar:hover,.pillar.on{border-color:var(--bright);box-shadow:0 14px 36px rgba(30,123,255,.2);transform:translateY(-4px)}
+.pillar .pn{font-size:44px;font-weight:800;color:rgba(30,123,255,.1);position:absolute;right:16px;top:6px;line-height:1}
+.pillar h3{color:var(--blue)}
+.pillar p{color:var(--muted);font-size:14.5px}
+.pillar small{color:var(--muted);font-weight:400}
+.pillar .more{max-height:0;overflow:hidden;transition:max-height .4s;color:#2a3858;font-size:14px}
+.pillar.on .more{max-height:300px;margin-top:10px;padding-top:10px;border-top:1px dashed var(--line)}
+.pillar .hint{font-size:12px;color:var(--bright);margin-top:8px}
+.grid2x2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.ph-head{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px;padding-right:56px}
+.ph-head h3{margin:0!important;padding:0!important}
+.bubble{position:relative;display:inline-block;font-size:13px;font-weight:700;color:#fff;background:linear-gradient(135deg,var(--blue),var(--bright));padding:5px 14px;border-radius:14px;margin-left:8px;line-height:1.4;box-shadow:0 4px 12px rgba(30,123,255,.25)}
+.bubble::before{content:"";position:absolute;left:-7px;top:50%;transform:translateY(-50%);border:6px solid transparent;border-right:8px solid var(--blue);border-left:0}
+.pillar p{color:#2a3858!important;font-size:14.5px;line-height:1.8}
+.pillar p+p{margin-top:8px}
+.reflect{padding:clamp(22px,3.4vw,36px);border-left:4px solid var(--bright)}
+.reflect p{font-size:17px;line-height:2;color:#13224a;font-weight:500}
+.reflect .hl{display:block;font-size:clamp(19px,2.4vw,23px);font-weight:800;color:var(--navy);line-height:1.6;margin-bottom:6px}
+.reflect .hl em{font-style:normal;color:#fff;background:linear-gradient(135deg,var(--blue),var(--bright));padding:0 8px;border-radius:6px;margin:0 2px}
+.reflect b{color:var(--bright);font-weight:800}
+.reflect mark{background:linear-gradient(transparent 58%,rgba(0,168,255,.28) 58%);color:inherit;font-weight:700;padding:0 2px}
+.reflect p+p{margin-top:14px}
+.pillar.on .bubble{background:linear-gradient(135deg,#F07C1B,#F59E3B)}
+.pillar.on .bubble::before{border-right-color:#F07C1B}
+.grid4{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.pillar h3{font-size:22px;margin-bottom:14px;padding-right:50px}
+.pillar .kw{display:flex;flex-wrap:wrap;gap:8px}
+.pillar .kw span{font-size:14px;color:var(--blue);background:rgba(30,123,255,.08);border:1px solid rgba(30,123,255,.2);padding:4px 12px;border-radius:99px;line-height:1.5}
+.pillar.on .kw span{background:linear-gradient(135deg,var(--blue),var(--bright));color:#fff;border-color:transparent}
+.banner{touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.dots{display:flex;justify-content:center;align-items:center;gap:10px;margin-top:28px}
+.dots button{width:10px;height:10px;border-radius:99px;border:1.5px solid rgba(255,255,255,.8);background:transparent;cursor:pointer;padding:0;transition:.3s}
+.dots button.on{width:42px;background:#fff;border-color:#fff}
+.swipe-hint{text-align:center;font-size:12px;color:#a9c8ff;margin-top:8px;letter-spacing:1px}
 /* simulator */
-.sim-btns{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.sim-btns{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
 .sim-btn{text-align:left;cursor:pointer;color:var(--text);font-family:inherit;transition:.25s}
-.sim-btn:hover,.sim-btn.on{border-color:var(--red);box-shadow:0 0 22px rgba(255,42,85,.4)}
-.sim-btn .lv{font-size:12px;color:var(--red);letter-spacing:2px}
+.sim-btn:hover,.sim-btn.on{border-color:var(--red);box-shadow:0 10px 30px rgba(229,33,74,.18);transform:translateY(-3px)}
+.sim-btn .lv{font-size:12px;color:var(--red);letter-spacing:2px;font-weight:700}
+.sim-btn h3{color:var(--navy);margin-top:4px}
 .sim-btn small{color:var(--muted);display:block;margin-top:6px}
 #simOut{margin-top:18px;min-height:120px}
 #simOut .idle{color:var(--muted);text-align:center;padding:30px 0}
-.alert-bar{background:rgba(255,42,85,.15);border:1px solid var(--red);color:var(--red);padding:8px 14px;border-radius:8px;font-weight:700;letter-spacing:1px;margin-bottom:14px;animation:blink .5s 4}
+.alert-bar{background:rgba(229,33,74,.08);border:1px solid var(--red);color:var(--red);padding:8px 14px;border-radius:8px;font-weight:700;letter-spacing:1px;margin-bottom:14px;animation:blink .5s 4}
 @keyframes blink{50%{opacity:.35}}
 .shake{animation:shake .5s}
-@keyframes shake{0%,100%{transform:none}20%{transform:translate(-6px,2px)}40%{transform:translate(6px,-2px)}60%{transform:translate(-4px,-2px)}80%{transform:translate(4px,2px)}}
+@keyframes shake{0%,100%{transform:none}20%{transform:translate(-5px,2px)}40%{transform:translate(5px,-2px)}60%{transform:translate(-3px,-2px)}80%{transform:translate(3px,2px)}}
 .chain{display:grid;gap:12px}
-.step{opacity:0;transform:translateY(10px);transition:.5s;border-left:3px solid var(--blue);padding:10px 14px;background:rgba(255,255,255,.03);border-radius:0 10px 10px 0}
+.step{opacity:0;transform:translateY(10px);transition:.5s;border-left:4px solid var(--cyan);padding:10px 14px;background:#F2F7FF;border-radius:0 10px 10px 0}
 .step.show{opacity:1;transform:none}
-.step.s2{border-color:var(--purple)}
-.step.s3{border-color:var(--red);background:rgba(255,42,85,.07)}
+.step.s2{border-color:var(--bright)}
+.step.s3{border-color:var(--red);background:rgba(229,33,74,.06)}
 .step b.l{font-size:12px;letter-spacing:2px;display:block;color:var(--muted)}
-.big{font-size:clamp(22px,4vw,32px);font-weight:800;color:var(--red);text-shadow:0 0 14px rgba(255,42,85,.5)}
-.stats{display:flex;flex-wrap:wrap;gap:10px 24px;margin-top:8px}
+.big{font-size:clamp(22px,4vw,32px);font-weight:800;color:var(--red);display:block}
+.stats{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:12px}
 .stats div{font-size:13px;color:var(--muted)}
-.stats strong{display:block;color:var(--text);font-size:18px}
-.takeaway{margin-top:14px;padding:12px 14px;border:1px dashed var(--blue);border-radius:10px;color:var(--muted);font-size:14px}
+.takeaway{margin-top:14px;padding:12px 14px;border:1px dashed var(--bright);border-radius:10px;color:#2a3858;font-size:14px;background:rgba(30,123,255,.05)}
 .takeaway b{color:var(--blue)}
+.sim-case{color:var(--muted);font-size:14px}
+/* hacker stage */
+.hk-stage{position:relative;background:radial-gradient(120% 90% at 10% 0%,#1a0a10 0%,#07080d 45%,#030407 100%);border-radius:22px;padding:28px clamp(14px,3vw,32px) 32px;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.35);color:#e6e9f2;min-height:420px}
+.hk-stage::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,42,85,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(255,42,85,.06) 1px,transparent 1px);background-size:34px 34px;pointer-events:none}
+.hk-glitch{position:absolute;inset:0;pointer-events:none;opacity:0;background:repeating-linear-gradient(0deg,rgba(255,42,85,.16) 0 2px,transparent 2px 5px);mix-blend-mode:screen;z-index:3}
+.hk-stage.attack .hk-glitch{animation:glitchFlash .9s steps(6) 1}
+@keyframes glitchFlash{0%,100%{opacity:0;transform:none}20%{opacity:1;transform:translateX(-8px)}40%{opacity:.4;transform:translateX(6px)}60%{opacity:.9;transform:translateX(-3px)}80%{opacity:.2}}
+.hk-char{position:absolute;left:18px;top:80px;width:clamp(230px,25vw,290px);z-index:1;animation:hkBreath 4s ease-in-out infinite}
+.hk-char svg{width:100%;display:block;overflow:visible;filter:drop-shadow(0 0 30px rgba(255,42,85,.18))}
+@keyframes hkBreath{50%{transform:translateY(-6px)}}
+.hk-eyes{animation:eyePulse 1.8s ease-in-out infinite}
+@keyframes eyePulse{50%{opacity:.55}}
+.hk-stage.attack .hk-char{animation:hkShake .5s 3}
+.hk-stage.attack .hk-eyes{animation:eyeRage .15s 12;}
+@keyframes eyeRage{50%{opacity:.2}}
+.hk-hand{animation:typeTap .22s ease-in-out infinite alternate}
+.hk-hand.h2{animation-delay:.11s}
+@keyframes typeTap{to{transform:translateY(3px)}}
+.hk-keys rect{animation:keyHit 1.3s steps(1) infinite}
+.hk-keys rect:nth-child(3n){animation-delay:.4s}.hk-keys rect:nth-child(4n){animation-delay:.9s}.hk-keys rect:nth-child(5n){animation-delay:.2s}
+@keyframes keyHit{0%,70%{fill:#2a2f3c}75%{fill:#ff2a55}}
+.hk-stage.attack .hk-hand{animation-duration:.08s}
+@keyframes jaw{50%{transform:translateY(6px)}}
+@keyframes hkShake{0%,100%{transform:none}25%{transform:translate(-4px,2px) rotate(-1deg)}75%{transform:translate(4px,-2px) rotate(1deg)}}
+.hk-say{position:absolute;left:0;top:-58px;max-width:300px;font-size:16px;font-weight:700;color:#ff8aa0;background:rgba(255,42,85,.1);border:1px solid rgba(255,42,85,.45);padding:8px 14px;border-radius:12px 12px 12px 2px;opacity:0;transition:opacity .3s;z-index:4}
+.hk-say.on{opacity:1}
+.hk-panel{position:relative;z-index:2;margin-left:clamp(210px,23vw,268px);margin-top:20px;background:rgba(12,14,22,.92);border:1px solid rgba(255,42,85,.35);border-radius:28px;padding:22px clamp(16px,2.6vw,28px);box-shadow:0 0 0 1px rgba(255,255,255,.03) inset,0 18px 50px rgba(0,0,0,.5);backdrop-filter:blur(6px)}
+.hk-top{display:flex;justify-content:flex-end;align-items:center;gap:10px;margin-bottom:14px}
+.hk-sound{font-family:inherit;font-size:14px;color:#c9cfdc;background:transparent;border:1px solid rgba(255,255,255,.2);border-radius:99px;padding:4px 12px;cursor:pointer}
+.hk-cases{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.hk-case{text-align:left;font-family:inherit;cursor:pointer;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:14px 16px;color:#e6e9f2;transition:.25s}
+.hk-case:hover,.hk-case.on{border-color:#ff2a55;box-shadow:0 0 0 1px #ff2a55 inset,0 10px 30px rgba(255,42,85,.25);transform:translateY(-2px)}
+.hk-case .k{font-size:15px;font-weight:700;letter-spacing:1px;color:#ff5c7a}
+.hk-case b{display:block;font-size:clamp(19px,2.2vw,23px);margin-top:6px;line-height:1.4}
+.hk-case small{display:block;color:#aab2c4;font-size:16px;margin-top:6px}
+.hk-out{margin-top:16px}
+.hk-idle{text-align:center;color:#ff5c7a;padding:24px 0 30px;font-size:clamp(18px,2.2vw,22px);font-weight:700;letter-spacing:1px}
+.hk-idle .up{display:block;font-size:clamp(22px,2.8vw,28px);line-height:1;margin-bottom:8px;animation:upBob 1.1s ease-in-out infinite}
+@keyframes upBob{50%{transform:translateY(-8px)}}
+.hk-alert{font-size:17px;letter-spacing:1px;font-weight:700;color:#ff2a55;border:1px solid #ff2a55;background:rgba(255,42,85,.1);border-radius:10px;padding:8px 12px;animation:blink .45s 5}
+.hk-steps{display:grid;gap:10px;margin-top:12px}
+.hk-step{opacity:.14;filter:blur(3px);transform:translateY(10px);transition:opacity .5s,filter .5s,transform .5s;border-left:3px solid rgba(255,42,85,.6);background:rgba(255,255,255,.03);border-radius:0 12px 12px 0;padding:10px 14px}
+.hk-step.show{opacity:1;filter:none;transform:none}
+.hk-scroll{text-align:center;color:#ff8aa0;font-size:15px;font-weight:700;margin-top:12px;animation:eyePulse 1.2s infinite}
+.hk-restart{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-top:16px;padding:12px 16px;border:1px dashed rgba(255,255,255,.25);border-radius:12px;color:#c9cfdc;font-size:15px}
+.hk-restart button{font-family:inherit;font-size:14px;font-weight:700;color:#fff;background:#ff2a55;border:0;border-radius:99px;padding:6px 16px;cursor:pointer}
+.hk-step b.l{display:block;font-size:15px;letter-spacing:2px;color:#ff6b86;margin-bottom:2px}
+.hk-step p{font-size:16.5px;line-height:1.8;color:#d5d9e3}
+.hk-step p+p{margin-top:6px}
+.hk-step .big{font-size:clamp(26px,4.4vw,38px);color:#ff2a55;text-shadow:0 0 18px rgba(255,42,85,.45);line-height:1.2}
+.hk-step .sm{font-size:15px;color:#8a93a8}
+.hk-step .amt{display:flex;align-items:center;flex-wrap:wrap;gap:6px 18px}
+.hk-step .stamp{font-family:"Arial Black",Impact,sans-serif;font-weight:900;font-size:clamp(18px,2.6vw,24px);letter-spacing:3px;color:#ff2a55;border:3px solid #ff2a55;border-radius:8px;padding:2px 12px;transform:rotate(-8deg) scale(2);opacity:0;transition:transform .35s cubic-bezier(.2,1.6,.4,1),opacity .2s}
+.hk-step.stamped .stamp{opacity:1;transform:rotate(-8deg) scale(1);box-shadow:0 0 18px rgba(255,42,85,.5)}
+.hk-step.loss{border-left-color:#ff2a55;background:rgba(255,42,85,.08)}
+.hk-lose{position:fixed;inset:0;z-index:200;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:radial-gradient(circle,rgba(40,0,8,.78),rgba(0,0,0,.88));pointer-events:none;opacity:0;visibility:hidden}
+.hk-lose span{font-family:"Arial Black",Impact,sans-serif;font-weight:900;font-size:clamp(54px,12vw,140px);letter-spacing:.08em;color:#ff2a55;text-shadow:4px 0 #00e5ff,-4px 0 #ff2a55,0 0 40px rgba(255,42,85,.9)}
+.hk-lose small{font-family:monospace;font-size:clamp(14px,2vw,20px);letter-spacing:.6em;color:#ffb3c1}
+.hk-lose.on{visibility:visible;animation:loseIn 2.6s ease-out forwards}
+.hk-lose.on span{animation:loseJitter .12s steps(2) 10}
+@keyframes loseIn{0%{opacity:0;transform:scale(1.8)}10%{opacity:1;transform:scale(1)}82%{opacity:1}100%{opacity:0;visibility:hidden}}
+@keyframes loseJitter{50%{transform:translate(4px,-3px) skewX(-6deg)}}
+.hk-step.hklaw{border-left-color:#4da3ff;background:rgba(30,123,255,.1)}
+.hk-step.hklaw b.l{color:#7fc0ff}
+.hk-src{display:inline-block;margin-top:14px;font-size:15px;color:#fff;text-decoration:none;border:1px solid rgba(255,255,255,.3);border-radius:10px;padding:7px 16px;opacity:0;transition:.5s}
+.hk-src.show{opacity:1}
+.hk-src:hover{border-color:#ff2a55;color:#ff8aa0}
+@media(max-width:720px){.hk-char{width:210px;left:8px;top:84px}.hk-say{top:-62px;max-width:240px;font-size:14px}.hk-panel{margin-left:0;margin-top:236px;border-radius:22px}.hk-cases{grid-template-columns:1fr}}
 /* feeds */
 .status{font-size:12px;color:var(--muted);margin:0 0 12px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.dot{width:8px;height:8px;border-radius:50%;background:#2ee59d;box-shadow:0 0 8px #2ee59d}
-.dot.off{background:var(--purple);box-shadow:0 0 8px var(--purple)}
-.law .cc{font-size:12px;font-weight:700;padding:2px 10px;border-radius:6px;background:var(--blue-d);margin-right:6px}
-.law h3,.inc h3{margin-top:8px}
+.dot{width:8px;height:8px;border-radius:50%;background:#18c98a;box-shadow:0 0 0 4px rgba(24,201,138,.2)}
+.dot.off{background:var(--bright);box-shadow:0 0 0 4px rgba(30,123,255,.2)}
+.law .cc{font-size:12px;font-weight:700;padding:2px 10px;border-radius:6px;background:var(--blue);color:#fff}
+.law h3,.inc h3{margin-top:8px;color:var(--navy)}
 .law p,.inc p{color:var(--muted);font-size:14px}
-.inc{border-top:2px solid var(--red)}
-.inc .meta{font-size:12px;color:var(--red);letter-spacing:1px}
-.inc a{text-decoration:none;color:var(--text)}
-.inc a:hover{color:var(--blue)}
+.inc{border-top:3px solid var(--red)}
+.inc .meta{font-size:12px;color:var(--red);letter-spacing:1px;font-weight:600}
+.inc a{text-decoration:none;color:var(--navy)}
+.inc a:hover{color:var(--bright)}
 .filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
-.filters button{font-family:inherit;font-size:12px;background:none;border:1px solid var(--line);color:var(--muted);padding:4px 12px;border-radius:99px;cursor:pointer}
-.filters button.on{color:var(--text);border-color:var(--blue);background:rgba(0,168,255,.15)}
-footer{position:relative;z-index:1;text-align:center;color:var(--muted);font-size:12px;padding:30px 16px 40px;border-top:1px solid var(--line)}
-@media(max-width:640px){.logo{display:none}main{padding-top:80px}}
+.filters button{font-family:inherit;font-size:12px;background:#fff;border:1px solid var(--line);color:var(--muted);padding:4px 14px;border-radius:99px;cursor:pointer}
+.filters button.on{color:#fff;border-color:transparent;background:linear-gradient(135deg,var(--blue),var(--bright))}
+.note{font-size:12px;color:var(--muted);margin-top:10px}
+.inc .loss{display:block;font-size:clamp(22px,3.4vw,28px);font-weight:800;color:var(--red);margin-top:6px;line-height:1.3}
+.inc .ln{display:block;font-size:12px;color:var(--muted);margin-bottom:8px}
+.inc .btn{margin-top:14px;font-size:13px;padding:8px 18px}
+.inc .meta,.law .meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.chip{display:inline-block;font-size:12px;font-weight:700;padding:2px 10px;border-radius:6px;letter-spacing:.5px}
+.inc .chip{background:rgba(229,33,74,.1);color:var(--red)}
+.inc .chip.rank{background:var(--red);color:#fff}
+.facts{margin-top:10px;display:grid;gap:8px}
+.facts div{font-size:14px;color:#2a3858;line-height:1.7}
+.facts b{display:block;font-size:12px;color:var(--red);letter-spacing:1px}
+:root{--orange:#F07C1B}
+.law{border-top:3px solid var(--orange)}
+.law .chip{background:var(--orange);color:#fff}
+.law .en{display:block;font-size:13px;color:var(--muted);font-weight:600;margin-top:10px;line-height:1.5}
+.law h3{margin-top:2px!important}
+.law .upd{font-size:12px;color:var(--orange);font-weight:700;letter-spacing:1px;margin:6px 0 4px}
+.law p{margin-top:6px}
+.law p b{color:var(--orange);font-weight:700;margin-right:4px}
+.law .btn{margin-top:14px;font-size:13px;padding:8px 18px;background:linear-gradient(135deg,#E0651A,#F59E3B);border-color:transparent;color:#fff}
+.law .btn:hover{color:#fff;box-shadow:0 8px 22px rgba(240,124,27,.4)}
+@media(min-width:700px){#lawGrid,#incGrid{grid-template-columns:1fr 1fr}}
+.law-dot{background:var(--orange);box-shadow:0 0 0 4px rgba(240,124,27,.2)}
+.filters button.on{background:linear-gradient(135deg,#E0651A,#F59E3B)!important}
+footer{position:relative;z-index:1;text-align:center;color:var(--muted);font-size:12px;padding:30px 16px 40px;border-top:1px solid var(--line);background:#fff}
+@media(max-width:700px){.grid2x2{grid-template-columns:1fr}}
+@media(max-width:640px){main{padding-top:6px}.grid2{grid-template-columns:1fr}.grid4{grid-template-columns:1fr 1fr;gap:12px}.pillar{padding:18px 16px}.pillar h3{font-size:18px;padding-right:30px}.pillar .pn{font-size:32px;right:10px}.pillar .kw span{font-size:13px;border-radius:10px;padding:4px 10px}.flow{gap:6px}.flow .node{padding:8px 14px;font-size:13px}.flow .arrow{font-size:16px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <canvas id="bg"></canvas>
 
-<header>
-  <div class="nav">
-    <div class="logo">SEC//PORTFOLIO</div>
-    <nav class="tabs" role="tablist">
-      <button class="tab active" data-page="p1" role="tab">1. 認識我</button>
-      <button class="tab" data-page="p2" role="tab">2. 守護資安需要法律來支撐！</button>
-      <button class="tab" data-page="p3" role="tab">3. 蝴蝶效應</button>
-    </nav>
-  </div>
-</header>
 
 <main>
+<!-- ================= 客服機器人 ================= -->
+<section class="bot" id="bot" aria-label="徵才安全中心客服機器人">
+  <div class="bot-row">
+    <div class="bot-avatar" aria-hidden="true">
+      <svg viewBox="0 0 80 80">
+        <line x1="40" y1="6" x2="40" y2="16" stroke="#1E7BFF" stroke-width="3" stroke-linecap="round"/>
+        <circle class="bot-ant" cx="40" cy="6" r="4.5" fill="#00A8FF"/>
+        <rect x="12" y="16" width="56" height="48" rx="16" fill="url(#bg1)"/>
+        <rect x="19" y="24" width="42" height="28" rx="10" fill="#fff"/>
+        <g class="bot-eyes"><circle cx="31" cy="37" r="4" fill="#071352"/><circle cx="49" cy="37" r="4" fill="#071352"/></g>
+        <path d="M33 45 Q40 50 47 45" fill="none" stroke="#071352" stroke-width="2.4" stroke-linecap="round"/>
+        <path d="M10 40 Q10 14 40 13 Q70 14 70 40" fill="none" stroke="#071352" stroke-width="3"/>
+        <rect x="5" y="34" width="9" height="16" rx="4" fill="#071352"/><rect x="66" y="34" width="9" height="16" rx="4" fill="#071352"/>
+        <path d="M70 48 Q70 60 56 60" fill="none" stroke="#071352" stroke-width="2.4"/><circle cx="54" cy="60" r="3" fill="#00A8FF"/>
+        <defs><linearGradient id="bg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1E7BFF"/><stop offset="1" stop-color="#0B2A9A"/></linearGradient></defs>
+      </svg>
+      <span class="bot-online"></span>
+    </div>
+    <div class="bot-main">
+      <div class="bot-name">徵才安全中心 · 客服機器人 <span>線上服務中</span></div>
+      <div class="chat" id="chat" aria-live="polite"></div>
+    </div>
+  </div>
+  <div class="bot-btns" id="botBtns"></div>
+</section>
 <!-- ================= PAGE 1 ================= -->
 <section id="p1" class="page active">
-  <div class="hero">
-    <div class="eyebrow">Security Strategy Planner · Portfolio</div>
-    <h1><span class="grad">以法遵為盾，以策略為矛</span><br>守護企業供應鏈的資安防線</h1>
-    <p class="slogan">你好，我是 <span class="todo">【你的姓名】</span>。這個網站是我對「資安策略規劃師」一職的補充說明：資安不只是技術問題，更是事前約定與責任劃分的管理藝術。</p>
-    <div class="actions">
-      <a class="btn" href="https://github.com/" target="_blank" rel="noopener">GitHub</a>
-      <a class="btn" href="https://www.linkedin.com/" target="_blank" rel="noopener">LinkedIn</a>
-      <a class="btn alt" href="mailto:your@email.com">聯絡我</a>
-    </div>
+  <div class="banner">
+    <svg class="lines" viewBox="0 0 1000 360" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <path class="tr" d="M0 80 H220 L260 120 H520 L560 80 H1000"/>
+      <path class="tr" d="M0 250 H160 L200 210 H430 L470 250 H760 L800 290 H1000"/>
+      <path class="tr" d="M620 0 V60 L660 100 V240 L700 280 V360"/>
+      <path class="fl" d="M0 80 H220 L260 120 H520 L560 80 H1000"/>
+      <path class="fl b" d="M0 250 H160 L200 210 H430 L470 250 H760 L800 290 H1000"/>
+      <path class="fl" d="M620 0 V60 L660 100 V240 L700 280 V360"/>
+      <circle cx="260" cy="120" r="4"/><circle cx="560" cy="80" r="4"/><circle cx="200" cy="210" r="4"/><circle cx="470" cy="250" r="4"/><circle cx="660" cy="100" r="4"/><circle cx="800" cy="290" r="4"/>
+    </svg>
+    <h1>以法遵出發，<br>部署守護企業的資安防線</h1>
+    <p class="sub">資安不只是技術問題，更是明確程序與責任義務釐清的管理藝術。</p>
   </div>
 
-  <div class="section">
-    <h2>實習與特別經歷</h2>
-    <p class="sub" style="margin-bottom:16px">以下為範例版型，請依你的履歷替換內容（搜尋 TODO 即可找到）。</p>
+  <div class="section about" id="about">
+    <div class="sec-h"><h2>工作經驗與學習</h2></div>
+    <p class="sec-sub">在不同職場學習到的技能</p>
+    <div class="grid2">
+      <article class="card"><span class="num">01</span>
+        <h3>彈性與韌性</h3>
+        <p>求學期間因經濟壓力，利用課餘期間至餐飲業及ＯＯ便利商店打工，在第一線接觸民眾的服務業，培養了我快速理解各式各樣的需求以及解決問題的能力，而工作獲得的成就感激勵人心，將每一個磁磚打掃得乾乾淨淨、將每一包餅乾、飲料放得整整齊齊，又或每一份笑容獲得客人的肯定都會讓我倍感價值。</p>
+        <p>除此之外，最令我受用一生的是老闆給我的一句話「如果你覺得做事很吃力，就是你的方法錯了」，當時讓我學會問問題的重要性、提升工作效率。</p>
+      </article>
+      <article class="card"><span class="num">02</span>
+        <h3>學習能力與求知精神</h3>
+        <p>任職於ＯＯ工作室團隊，因緣際會下加入鐘錶與珠寶為專業領域，為了完美創作影片、撰寫文章，還有與客戶溝通行銷策略，我深入學習手錶的機械理論、專業用詞、產業結構、每個品牌的歷史與作品等，甚至是學習不同材質特性、硬度、色澤：鋁、銅、碳纖維、不鏽鋼…，動儲、機芯振頻、各種打磨技術、價值衡量等，為期一年從零到現在擁有專業腕錶洞察力。</p>
+        <p>支援的客戶有：IWC、Breitling、Hublot、Panerai、TAG Heuer、Zenith、寶格麗、SHH 等，涵蓋獨立製錶品牌與 LVMH 集團。</p>
+      </article>
+      <article class="card"><span class="num">03</span>
+        <h3>溝通能力與應變能力</h3>
+        <p>任職於ＯＯ集團的醫療公關，從最初的協助主管執行專案，到後來獨立管理與執行監督，經手過的代表性客戶有：AstraZeneca 疫苗的專案（新冠肺炎）、全民腎力篩計畫（腎臟病）、糖心蛋（糖尿病）專案、生長激素專案、滴露洗手液專案等等。</p>
+        <p>協調各廠商、部門間的溝通合作確保專案順利執行，準備好所有備案並監控、管理各項事務的時程與狀況，以及問題及危機發生時妥善與團隊回報並且處理問題。</p>
+      </article>
+      <article class="card"><span class="num">04</span>
+        <h3>清晰邏輯與全面思考能力</h3>
+        <p>任職於ＯＯ工程股份有限公司，從助理做起到獨立當責採購合約管理師，學習到與廠商信件往來的溝通策略、合約的擬定、各國法規的顧問，並從中累積了非常多工程相關的法務實務經驗與全面性考量的訓練，實際深入探討站在不同商務角度，所需評估的風險與法律預防的應用。</p>
+        <p>主要負責科技廠興建專案與國外專案，因科技廠專案時長短且緊湊，要能快速處理工作並與多單位討論溝通；海外廠商一般爭議較多，要能快速擬訂回覆策略並協助專案快速釐清合約武器。</p>
+      </article>
+    </div>
+    <div class="tagline"><span style="margin:0 0 8px">細節藏在魔鬼裡</span><b>每一個條款都是雙面刃</b></div>
+  </div>
+
+  <div class="section xp">
+    <div class="sec-h"><h2>實習經驗</h2></div>
+    <p class="sec-sub">接觸技術與開拓視野</p>
+    <div class="grid2">
+      <article class="card">
+        <h3>北京字節跳動</h3>
+        <span class="lbl">工作內容</span>
+        <ul>
+          <li>圓夢精靈 APP 發想</li>
+          <li>抖音技術與製作流程</li>
+          <li>頭條新聞公益號營運</li>
+        </ul>
+        <span class="lbl">心得與學習</span>
+        <ul><li>學習不同的企業文化與社會文化，快速適應新工作狀態並在團隊工作中發現自己的優勢運用於工作中，並保持學習新知的熱情與實踐的勇氣。</li></ul>
+      </article>
+      <article class="card">
+        <h3>年代新聞台（編輯台）</h3>
+        <span class="lbl">工作內容</span>
+        <ul>
+          <li>剪輯新聞、電視新聞 CG 製作</li>
+          <li>社會動態關注與回報</li>
+          <li>協助製作人過濾素材並與記者們溝通播放內容</li>
+        </ul>
+        <span class="lbl">心得與學習</span>
+        <ul><li>通過在高壓且急迫的工作環境下，訓練出心態上強大的抗壓性與應變能力，以至於能完成長官交代的工作，並成功協助新聞台日常的運作。</li></ul>
+      </article>
+    </div>
+    <div class="tagline"><span style="margin:0 0 8px">勇敢的人先享受世界</span><b>勇於求知體驗，都將成為我的養份</b></div>
+  </div>
+
+  <div class="section xp">
+    <div class="sec-h"><h2>社團經驗</h2></div>
     <div class="timeline">
-      <article class="glass tl">
-        <div class="when"><span class="todo">TODO</span> 2025.07 – 2025.09</div>
-        <h3>【公司 / 單位名稱】｜【職稱，如：法務／資安實習生】</h3>
+      <article class="card">
+        <h3>主持播報社｜活動長</h3>
         <ul>
-          <li>協助審閱廠商合約中的資安條款，整理風險對照表</li>
-          <li>參與資安政策文件與內部稽核資料彙整</li>
-          <li>跨部門溝通：與法務、IT、採購對齊需求</li>
+          <li>社團課程短近遠程規劃、課程內容安排、外師協調、行政作業</li>
+          <li>社團團康活動發想、規劃與實踐</li>
+          <li>社團佈置、擺攤拉贊助、社服設計</li>
+          <li>主播大賽第一屆發想、流程設計、企劃撰寫</li>
         </ul>
-        <span class="tag">合約審查</span><span class="tag">供應鏈風險</span><span class="tag p">跨部門溝通</span>
       </article>
-      <article class="glass tl">
-        <div class="when"><span class="todo">TODO</span> 2024.09 – 2025.06</div>
-        <h3>【專案 / 研究名稱】｜【角色】</h3>
+      <article class="card">
+        <h3>小世界週報｜社群小編</h3>
         <ul>
-          <li>【一句話說明問題 → 做法 → 成果，盡量量化】</li>
-          <li>【可補充使用的方法、框架，例如 ISO 27001、個資法】</li>
+          <li>發想、執行社群活動、戶外活動、撰寫推廣貼文</li>
+          <li>上架影音新聞、文字排版、文字校正</li>
+          <li>網頁優化、數據分析</li>
+          <li>製作人物專題新聞，關於台灣文化與創新</li>
         </ul>
-        <span class="tag">ISO 27001</span><span class="tag">個資法</span><span class="tag p">專案管理</span>
       </article>
-      <article class="glass tl">
-        <div class="when"><span class="todo">TODO</span> 特別經歷</div>
-        <h3>【社團 / 競賽 / 證照 / 志工】</h3>
-        <ul><li>【與資安、法遵、溝通協調有關的亮點】</li></ul>
-        <span class="tag p">領導力</span><span class="tag">證照</span>
+      <article class="card">
+        <h3>小世界週報｜副編輯</h3>
+        <ul>
+          <li>舉辦線上直播論壇，關於醫護勞權</li>
+          <li>撰寫台灣醫療勞動力各類新聞專題</li>
+          <li>負責同學們紙本新聞內容編輯、校正、排版</li>
+          <li>擔任同學與校方與採訪者三方的中間協調人</li>
+          <li>撰寫關於電鍍產業與環境污染的追蹤系列報導</li>
+        </ul>
       </article>
-    </div>
-  </div>
-
-  <div class="section">
-    <h2>核心能力</h2>
-    <div class="glass radar-wrap">
-      <svg id="radar" viewBox="0 0 400 400" aria-label="核心能力雷達圖"></svg>
-      <div>
-        <p class="sub" style="margin-bottom:10px">雷達圖數值可在 script 的 <code>SKILLS</code> 陣列自行調整（0–100）。</p>
-        <div>
-          <span class="tag">法規遵循 Compliance</span><span class="tag">合約審查</span><span class="tag">風險評估</span>
-          <span class="tag p">跨部門溝通</span><span class="tag p">文件與稽核管理</span><span class="tag p">資安事件應變</span>
-          <span class="tag">供應鏈管理</span><span class="tag">英文閱讀</span>
-        </div>
-      </div>
+      <article class="card">
+        <h3>成報｜記者</h3>
+        <ul>
+          <li>小小記者營活動組團康活動發想、營隊活動規劃</li>
+          <li>文藝版圖文撰寫、紙本報紙排版</li>
+        </ul>
+      </article>
     </div>
   </div>
 </section>
 
 <!-- ================= PAGE 2 ================= -->
 <section id="p2" class="page">
-  <div class="eyebrow">Governance &amp; Compliance</div>
-  <h1><span class="grad">守護資安需要法律來支撐！</span></h1>
-  <p class="quote">技術是資安的防線，而法律與制度則是這道防線的地基。</p>
-  <p class="sub" style="max-width:760px">真正的資訊安全並非等到危機發生才補救，而是仰賴事前的周全評估與明確約定。透過嚴謹的《資安承諾書》與法遵框架，我們能為企業與供應商建立清晰的遊戲規則。</p>
+  <div class="banner">
+    <svg class="lines" viewBox="0 0 1000 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <path class="tr" d="M0 60 H300 L340 100 H700 L740 60 H1000"/>
+      <path class="tr" d="M0 230 H240 L280 190 H620 L660 230 H1000"/>
+      <path class="fl" d="M0 60 H300 L340 100 H700 L740 60 H1000"/>
+      <path class="fl b" d="M0 230 H240 L280 190 H620 L660 230 H1000"/>
+      <circle cx="340" cy="100" r="4"/><circle cx="740" cy="60" r="4"/><circle cx="280" cy="190" r="4"/><circle cx="660" cy="230" r="4"/>
+    </svg>
+    <h1>以合約管理經驗，<br>達成資安管理，從法規要求到技術實作。</h1>
+    <p class="sub">從設計階段至交付成果，安全合規需仰賴專業法律知識與判讀能力。</p>
+  </div>
+
+  <div class="section">
+    <div class="card reflect">
+      <p><strong class="hl">企業要實現資安治理的願景，需要<em>法務</em>、<em>技術</em>與<em>合約管理</em>三個角色互相補位、彼此協助。</strong><b>技術單位</b>負責定義<mark>「要防什麼、是否有做到」</mark>；<b>法務</b>負責判斷<mark>「依法必須做到什麼、發生事件時依法該如何處理」</mark>；<b>合約管理</b>則把前兩者的要求轉化為與供應商之間的契約範圍，並監督其執行，確保整個合作期間都符合資訊安全的需求。</p>
+      <p><strong class="hl">三者缺一不可。</strong>少了技術，法條要求皆難以具體化，也無法驗證是否落實；少了法務，技術要求可能缺乏法律依據，雙方權利義務不明確，企業也可能沒有意識到自己須承擔的責任；少了合約管理，前兩者的要求就無法落實到與供應商的契約中，企業也難以依照資訊安全政策進行風險管理，第三方風險將無從預期與控制。</p>
+    </div>
+  </div>
+
+  <div class="section" style="margin-bottom:-14px">
+    <div class="sec-h"><h2>合約管理與資安管理</h2></div>
+  </div>
 
   <div class="flow" id="flow">
-    <button class="node" data-i="0">評估</button><span class="arrow">→</span>
-    <button class="node" data-i="1">約定</button><span class="arrow">→</span>
-    <button class="node" data-i="2">執行</button><span class="arrow">→</span>
-    <button class="node" data-i="3">應變</button>
+    <button class="node" data-i="0">審約</button><span class="arrow">→</span>
+    <button class="node" data-i="1">法遵</button><span class="arrow">→</span>
+    <button class="node" data-i="2">風險評估</button><span class="arrow">→</span>
+    <button class="node" data-i="3">爭議處理</button>
   </div>
 
-  <div class="grid2" id="pillars">
-    <article class="glass pillar" data-i="0"><span class="num">01</span>
-      <h3>界定保護範圍 <small class="sub">Scope</small></h3>
-      <p class="sub">明確定義機敏資料的邊界與適用系統，確保防禦資源精準投放，不留模糊地帶。</p>
-      <div class="more">承諾書可載明：適用的資料類型（客戶資料、設計圖面、原始碼）、可存取的系統與環境、資料存放地點與跨境傳輸限制，以及分包商是否適用同等要求。</div>
-      <div class="hint">點擊展開 ▾</div></article>
-    <article class="glass pillar" data-i="1"><span class="num">02</span>
-      <h3>劃分權責與義務 <small class="sub">Accountability</small></h3>
-      <p class="sub">清楚界定企業與外部廠商各自的資安責任，讓「誰該負責、做到什麼程度」白紙黑字、權責分明。</p>
-      <div class="more">例如：最低安全控制要求（MFA、加密、權限最小化）、弱點修補期限、人員保密與教育訓練、違約與損害賠償的責任歸屬。</div>
-      <div class="hint">點擊展開 ▾</div></article>
-    <article class="glass pillar" data-i="2"><span class="num">03</span>
-      <h3>落實文件與稽核管理 <small class="sub">Documentation</small></h3>
-      <p class="sub">建立標準化的合規紀錄與定期審查機制，確保資安政策不只是口號，而是可被驗證的日常作業。</p>
-      <div class="more">包含：廠商資安評估問卷、第三方稽核報告或認證（如 ISO 27001）、定期複核與追蹤改善、承諾書版本與簽署紀錄的留存。</div>
-      <div class="hint">點擊展開 ▾</div></article>
-    <article class="glass pillar" data-i="3"><span class="num">04</span>
-      <h3>制定緊急應對依循 <small class="sub">Incident Response</small></h3>
-      <p class="sub">預先規範資安事件發生時的通報時限、損害控管流程與法律責任歸屬，將未知的混亂轉化為有序的危機處理。</p>
-      <div class="more">例如：知悉後通報時限與窗口、事證保全與配合調查義務、通知主管機關與客戶的分工、事後檢討報告與改善時程。</div>
-      <div class="hint">點擊展開 ▾</div></article>
-  </div>
-
-  <div class="glass" style="margin-top:28px">
-    <p>唯有將技術防護轉化為具體的法律約束與管理制度，才能從源頭降低供應鏈風險，讓企業在數位轉型的浪潮中穩健前行。</p>
-    <div style="margin-top:14px"><button class="btn alt" id="toSim">看看沒做到會發生什麼事 →</button></div>
+  <div class="grid2x2" id="pillars">
+    <article class="card pillar" data-i="0"><span class="pn">01</span>
+      <div class="ph-head"><h3>審約</h3><span class="bubble">資安契約</span></div>
+      <p>協助資訊系統、雲端服務、委外契約等條款審閱，提醒隱藏風險，並快速整理相關權利義務分配、資訊安全管理要求、保存期限、通報義務、資料使用權限等。</p>
+      <p>就資安協議的範圍、期間、管理計畫、防護與需求等級、控制措施、事故通報與稽核等事項，落實供應商資訊安全管理的風險管控。</p></article>
+    <article class="card pillar" data-i="1"><span class="pn">02</span>
+      <div class="ph-head"><h3>法遵</h3><span class="bubble">法規解釋</span></div>
+      <p>協助解釋資安法、個資法、資通安全管控指引等資安相關法律規範，並在法規更新時提供教育訓練。協助從設計開發階段至交付確保安全合規，同時落實企業資訊政策。</p>
+      <p>持續追蹤國內外法規動態，例如台灣資通安全管理法修法、歐盟網路韌性法（CRA）的弱點通報義務，將新要求轉化為內部規範與供應商契約條款。</p></article>
+    <article class="card pillar" data-i="2"><span class="pn">03</span>
+      <div class="ph-head"><h3>風險評估</h3><span class="bubble">風險情境</span></div>
+      <p>利用經驗、日常接觸與跨部門溝通，識別契約條款對應的實際執行風險，協助評估判斷風險損失規模。並提出建議策略，協助合作在安全且合規的狀態下順利執行。</p>
+      <p>依資料敏感度、系統重要性與供應商可存取的範圍進行風險分級；對高風險合作要求額外管控，例如第三方驗證、稽核權利、網路隔離與最小權限。</p></article>
+    <article class="card pillar" data-i="3"><span class="pn">04</span>
+      <div class="ph-head"><h3>爭議處理</h3><span class="bubble">義務、責任與保險</span></div>
+      <p>以實務經驗，快速整理出可作為盾與武器的契約條款，在事件發生時迅速且明確地應對，同時掌握法律要求的資安事件處理原則。</p>
+      <p>第一時間降低營運與違法風險，接著檢視供應商資安管理，並以契約管控管理措施、責任義務、處理程序與時間等，降低損失規模。</p></article>
   </div>
 </section>
 
 <!-- ================= PAGE 3 ================= -->
 <section id="p3" class="page">
-  <div class="eyebrow">The Butterfly Effect of Cyber Breaches</div>
-  <h1><span class="grad">蝴蝶效應：微小的破口，毀滅性的代價</span></h1>
-  <p class="sub" style="margin-top:8px">當資安意識失守，企業將面臨的真實風暴。</p>
-
-  <div class="section">
-    <h2>模組一｜資安破口模擬器</h2>
-    <p class="sub" style="margin-bottom:14px">選擇一個日常疏失，點擊「觸發」看看後果如何一步步放大。</p>
-    <div class="sim-btns" id="simBtns"></div>
-    <div class="glass" id="simOut"><div class="idle">▶ 請選擇上方任一情境開始模擬</div></div>
+  <div class="banner">
+    <svg class="lines" viewBox="0 0 1000 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <path class="tr" d="M0 70 H260 L300 110 H640 L680 70 H1000"/>
+      <path class="tr" d="M0 240 H340 L380 200 H760 L800 240 H1000"/>
+      <path class="fl" d="M0 70 H260 L300 110 H640 L680 70 H1000"/>
+      <path class="fl b" d="M0 240 H340 L380 200 H760 L800 240 H1000"/>
+      <circle cx="300" cy="110" r="4"/><circle cx="680" cy="70" r="4"/><circle cx="380" cy="200" r="4"/><circle cx="800" cy="240" r="4"/>
+    </svg>
+    <h1>訓練資安意識，<br>才能守住隱藏的風暴。</h1>
+    <p class="sub">很多人員都不把資安訓練當一回事，所以說明風險與損失規模及可能造成的後果，其實是很重要的。</p>
   </div>
 
   <div class="section">
-    <h2>模組二｜全球資安法規雷達</h2>
-    <div class="status"><span class="dot off" id="lawDot"></span><span id="lawStatus">內建資料庫</span></div>
+    <div class="hk-stage" id="hkStage">
+      <div class="hk-glitch" aria-hidden="true"></div>
+      <div class="hk-lose" id="hkLose" aria-hidden="true"><span>YOU LOSE</span><small>GAME OVER</small></div>
+      <div class="hk-char" id="hkChar" aria-hidden="true">
+        <div class="hk-say" id="hkSay"></div>
+        <svg viewBox="0 0 300 300">
+          <defs>
+            <linearGradient id="hood" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#05060a"/><stop offset=".7" stop-color="#151925"/><stop offset="1" stop-color="#2a1018"/></linearGradient>
+            <radialGradient id="screenLight" cx="100%" cy="55%" r="70%"><stop offset="0" stop-color="#ff2a55" stop-opacity=".45"/><stop offset="1" stop-color="#ff2a55" stop-opacity="0"/></radialGradient>
+            <filter id="hkGlow" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+          </defs>
+          <ellipse cx="225" cy="160" rx="100" ry="150" fill="url(#screenLight)"/>
+          <!-- hoodie body + hood -->
+          <path d="M92 300 C88 236 98 192 122 168 C108 130 112 82 142 58 C176 34 216 46 230 88 C238 116 232 142 218 160 C230 172 238 196 240 226 L240 300 Z" fill="url(#hood)"/>
+          <path d="M92 300 C88 236 98 192 122 168 C108 130 112 82 142 58 C176 34 216 46 230 88 C238 116 232 142 218 160 C230 172 238 196 240 226" fill="none" stroke="#ff2a55" stroke-opacity=".5" stroke-width="1.6"/>
+          <!-- hood seam -->
+          <path d="M142 58 C128 90 126 128 136 162" fill="none" stroke="#000" stroke-opacity=".6" stroke-width="3"/>
+          <!-- face void -->
+          <path d="M186 76 C212 80 226 106 222 134 C218 156 200 168 180 162 C168 136 168 100 186 76 Z" fill="#000"/>
+          <path d="M186 76 C212 80 226 106 222 134 C218 156 200 168 180 162" fill="none" stroke="#ff2a55" stroke-width="2" stroke-opacity=".8" filter="url(#hkGlow)"/>
+          <!-- evil eyes -->
+          <g class="hk-eyes" fill="#ff2a55" filter="url(#hkGlow)">
+            <path d="M186 106 L204 113 L188 117 Z"/>
+            <path d="M206 110 L219 115 L207 119 Z"/>
+          </g>
+          <!-- grin -->
+          <path d="M184 136 Q201 152 218 130 Q202 142 184 136 Z" fill="#f2f2f4"/>
+          <path d="M190 139 L191 144 M196 141 L196 147 M202 141 L202 147 M208 139 L207 144 M213 135 L212 140" stroke="#000" stroke-width="1.6"/>
+          <!-- drawstrings -->
+          <path d="M188 164 L185 196 M198 164 L197 192" stroke="#3a3f4d" stroke-width="2.5" stroke-linecap="round"/>
+          <circle cx="185" cy="198" r="3" fill="#ff2a55"/><circle cx="197" cy="194" r="3" fill="#ff2a55"/>
+          <!-- desk -->
+          <path d="M112 268 L300 238" stroke="#1d2130" stroke-width="10" stroke-linecap="round"/>
+          <!-- keyboard -->
+          <path d="M160 250 L276 232 L286 248 L170 268 Z" fill="#11141c" stroke="#ff2a55" stroke-opacity=".7" stroke-width="1.4"/>
+          <g class="hk-keys" fill="#2a2f3c">
+            <rect x="174" y="248" width="10" height="5" transform="rotate(-9 179 250)"/><rect x="189" y="246" width="10" height="5" transform="rotate(-9 194 248)"/><rect x="204" y="243" width="10" height="5" transform="rotate(-9 209 245)"/><rect x="219" y="241" width="10" height="5" transform="rotate(-9 224 243)"/><rect x="234" y="238" width="10" height="5" transform="rotate(-9 239 240)"/><rect x="249" y="236" width="10" height="5" transform="rotate(-9 254 238)"/><rect x="264" y="234" width="10" height="5" transform="rotate(-9 269 236)"/>
+            <rect x="178" y="256" width="10" height="5" transform="rotate(-9 183 258)"/><rect x="193" y="254" width="10" height="5" transform="rotate(-9 198 256)"/><rect x="208" y="251" width="10" height="5" transform="rotate(-9 213 253)"/><rect x="223" y="249" width="10" height="5" transform="rotate(-9 228 251)"/><rect x="238" y="246" width="10" height="5" transform="rotate(-9 243 248)"/><rect x="253" y="244" width="10" height="5" transform="rotate(-9 258 246)"/><rect x="268" y="242" width="10" height="5" transform="rotate(-9 273 244)"/>
+          </g>
+          <!-- arms (sleeves) reaching down to the keyboard -->
+          <path d="M214 156 C234 170 246 194 254 222 L240 230 C232 204 222 186 204 172 Z" fill="#0b0d13" stroke="#ff2a55" stroke-opacity=".3"/>
+          <path d="M188 162 C208 178 218 204 222 236 L204 242 C200 214 190 194 172 180 Z" fill="#171b27" stroke="#ff2a55" stroke-opacity=".35"/>
+          <g class="hk-hand h2"><ellipse cx="247" cy="230" rx="11" ry="6" fill="#06070a" stroke="#ff2a55" stroke-opacity=".5"/></g>
+          <g class="hk-hand h1"><ellipse cx="213" cy="244" rx="12" ry="6.5" fill="#0d0f15" stroke="#ff2a55" stroke-opacity=".6"/></g>
+        </svg>
+      </div>
+      <div class="hk-panel">
+        <div class="hk-top">
+          <button class="hk-sound" id="hkSound" type="button" aria-pressed="true">🔊 音效：開</button>
+        </div>
+        <div class="hk-cases" id="hkCases"></div>
+        <div class="hk-out" id="hkOut"><div class="hk-idle"><span class="up">▲</span>選擇一個案例，啟動入侵模擬</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="sec-h"><h2>全球資安法規雷達</h2></div>
+    <div class="status"><span class="dot law-dot"></span><span id="lawStatus"></span></div>
     <div class="filters" id="lawFilters"></div>
     <div class="grid2" id="lawGrid"></div>
-    <p class="sub" style="font-size:12px;margin-top:10px">※ 法規時程與內容可能更新，正式引用請以主管機關與官方公報為準。</p>
+    <p class="note">※ 法規時程與內容可能更新，正式引用請以主管機關與官方公報為準。</p>
   </div>
 
   <div class="section">
-    <h2>模組三｜近期企業資安事件戰情室</h2>
+    <div class="sec-h"><h2>資安事件戰情室</h2></div>
     <div class="status"><span class="dot off" id="incDot"></span><span id="incStatus">載入中…</span></div>
     <div class="grid2" id="incGrid"></div>
+    <p class="note">※ 各事件金額的計算方式不同：Binance、Bybit 為遭竊資產金額，Change Healthcare 為母公司財報揭露之成本，JLR 為英國整體經濟損失估計，僅供比較參考。</p>
   </div>
 </section>
 </main>
 
-<footer>© <span id="yr"></span> <span class="todo">【你的姓名】</span> · 本站為求職作品集，案例資料整理自公開報導，僅供教育與討論用途。</footer>
+<footer>© <span id="yr"></span> ＯＯＯ · 本站為求職作品集，案例資料整理自公開報導，僅供教育與討論用途。</footer>
 
 <script>
 /* ========= Tabs ========= */
 const tabs=[...document.querySelectorAll('.tab')],pages=[...document.querySelectorAll('.page')];
-function show(id){
+function show(id,toContent){
   tabs.forEach(t=>t.classList.toggle('active',t.dataset.page===id));
   pages.forEach(p=>p.classList.toggle('active',p.id===id));
-  window.scrollTo({top:0,behavior:'smooth'});
+  document.querySelectorAll('.bot-btn').forEach(b=>b.classList.toggle('on',b.dataset.page===id));
+  if(toContent){const el=document.getElementById(id);window.scrollTo({top:el.getBoundingClientRect().top+window.scrollY-12,behavior:'smooth'})}
+  else window.scrollTo({top:0,behavior:'smooth'});
   try{history.replaceState(null,'','#'+id)}catch(e){}
 }
 tabs.forEach(t=>t.addEventListener('click',()=>show(t.dataset.page)));
-document.getElementById('toSim').addEventListener('click',()=>show('p3'));
+
+/* ========= 客服機器人 ========= */
+const TOPICS=[
+ {page:'p1',t:'應徵人員的能耐',s:'工作經驗與實習經歷'},
+ {page:'p2',t:'應徵人員能為單位做的事',s:'合約管理與資安管理的共通點'},
+ {page:'p3',t:'應徵人員的加分項',s:'資安興趣與了解'}
+];
+const chat=document.getElementById('chat'),botBtns=document.getElementById('botBtns');
+function bubble(text,cls){const m=document.createElement('div');m.className='msg '+(cls||'');m.textContent=text;chat.appendChild(m);return m}
+function botSay(text,cls,delay,cb){
+  const t=document.createElement('div');t.className='msg typing';t.innerHTML='<i></i><i></i><i></i>';chat.appendChild(t);
+  setTimeout(()=>{t.remove();bubble(text,cls);cb&&cb()},delay||700);
+}
+TOPICS.forEach((x,i)=>{
+  const b=document.createElement('button');b.className='bot-btn';b.dataset.page=x.page;
+  const n=document.createElement('span');n.className='n';n.textContent=i+1;
+  const w=document.createElement('span');const bt=document.createElement('b');bt.textContent=x.t;const sm=document.createElement('small');sm.textContent=x.s;w.append(bt,sm);
+  b.append(n,w);
+  b.addEventListener('click',()=>{
+    const my=++botTurn;
+    chat.querySelectorAll('.ex').forEach(e=>e.remove());
+    bubble(x.t,'me ex');
+    const t=document.createElement('div');t.className='msg typing ex';t.innerHTML='<i></i><i></i><i></i>';chat.appendChild(t);
+    setTimeout(()=>{if(my!==botTurn)return;t.remove();bubble('為您開啟「'+x.t+'｜'+x.s+'」，請往下瀏覽。','ex');show(x.page,true)},600);
+  });
+  botBtns.appendChild(b);
+});
+let botTurn=0;
+botSay('歡迎來到徵才安全中心。','welcome',900);
+{const cur=document.querySelector('.page.active').id;const ab=document.querySelector('.bot-btn[data-page="'+cur+'"]');ab&&ab.classList.add('on')}
+document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>show(b.dataset.go)));
 if(['p1','p2','p3'].includes(location.hash.slice(1)))show(location.hash.slice(1));
 document.getElementById('yr').textContent=new Date().getFullYear();
 
-/* ========= Background grid + particles ========= */
+/* ========= Banner：左右滑動切換頁面 + 頁面指示點 ========= */
+const ORDER=['p1','p2','p3'];
+function go(step){const cur=ORDER.indexOf(document.querySelector('.page.active').id);const n=cur+step;if(n>=0&&n<ORDER.length)show(ORDER[n])}
+document.querySelectorAll('.banner').forEach(b=>{
+  const pid=b.closest('.page').id;
+  const d=document.createElement('div');d.className='dots';
+  ORDER.forEach((id,i)=>{const btn=document.createElement('button');btn.setAttribute('aria-label','第 '+(i+1)+' 頁');if(id===pid)btn.className='on';btn.addEventListener('click',e=>{e.stopPropagation();show(id)});d.appendChild(btn)});
+  b.appendChild(d);
+  const h=document.createElement('div');h.className='swipe-hint';h.textContent='← 左右滑動切換頁面 →';b.appendChild(h);
+  let sx=null,sy=null;
+  b.addEventListener('pointerdown',e=>{sx=e.clientX;sy=e.clientY});
+  b.addEventListener('pointerup',e=>{if(sx===null)return;const dx=e.clientX-sx,dy=e.clientY-sy;sx=null;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.5)go(dx<0?1:-1)});
+  b.addEventListener('pointercancel',()=>{sx=null});
+});
+
+/* ========= Background: light grid + circuit nodes ========= */
 (function(){
   const c=document.getElementById('bg'),x=c.getContext('2d');
   let w,h,ps=[];
   const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
   function size(){w=c.width=innerWidth;h=c.height=innerHeight;
-    ps=Array.from({length:Math.min(70,Math.floor(w*h/22000))},()=>({x:Math.random()*w,y:Math.random()*h,vx:(Math.random()-.5)*.3,vy:(Math.random()-.5)*.3}))}
+    ps=Array.from({length:Math.min(55,Math.floor(w*h/26000))},()=>({x:Math.random()*w,y:Math.random()*h,vx:(Math.random()-.5)*.25,vy:(Math.random()-.5)*.25}))}
   function draw(t){
     x.clearRect(0,0,w,h);
-    x.strokeStyle='rgba(0,168,255,.06)';x.lineWidth=1;
-    const g=48,off=(t/60)%g;
+    x.strokeStyle='rgba(30,123,255,.07)';x.lineWidth=1;
+    const g=48,off=(t/80)%g;
     for(let i=-g;i<w+g;i+=g){x.beginPath();x.moveTo(i,0);x.lineTo(i,h);x.stroke()}
     for(let j=-g;j<h+g;j+=g){x.beginPath();x.moveTo(0,j+off);x.lineTo(w,j+off);x.stroke()}
     ps.forEach((p,i)=>{
       p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>w)p.vx*=-1;if(p.y<0||p.y>h)p.vy*=-1;
-      x.fillStyle='rgba(157,78,221,.7)';x.beginPath();x.arc(p.x,p.y,1.6,0,7);x.fill();
+      x.fillStyle='rgba(30,123,255,.45)';x.beginPath();x.arc(p.x,p.y,1.8,0,7);x.fill();
       for(let k=i+1;k<ps.length;k++){const q=ps[k],d=Math.hypot(p.x-q.x,p.y-q.y);
-        if(d<110){x.strokeStyle='rgba(0,168,255,'+(0.18*(1-d/110))+')';x.beginPath();x.moveTo(p.x,p.y);x.lineTo(q.x,q.y);x.stroke()}}
+        if(d<120){x.strokeStyle='rgba(30,123,255,'+(0.16*(1-d/120))+')';x.beginPath();x.moveTo(p.x,p.y);x.lineTo(q.x,q.y);x.stroke()}}
     });
     if(!reduce)requestAnimationFrame(draw);
   }
   addEventListener('resize',size);size();requestAnimationFrame(draw);
-})();
-
-/* ========= Radar chart (edit values here) ========= */
-const SKILLS=[['法規遵循',80],['合約審查',75],['風險評估',70],['跨部門溝通',85],['文件稽核',70],['事件應變',60]];
-(function(){
-  const s=document.getElementById('radar'),cx=200,cy=200,R=140,n=SKILLS.length,NS='http://www.w3.org/2000/svg';
-  const el=(t,a)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);return e};
-  const pt=(i,r)=>{const a=-Math.PI/2+i*2*Math.PI/n;return[cx+r*Math.cos(a),cy+r*Math.sin(a)]};
-  [.25,.5,.75,1].forEach(f=>s.appendChild(el('polygon',{points:SKILLS.map((_,i)=>pt(i,R*f).join(',')).join(' '),fill:'none',stroke:'rgba(0,168,255,.25)'})));
-  SKILLS.forEach((k,i)=>{
-    const[a,b]=pt(i,R);s.appendChild(el('line',{x1:cx,y1:cy,x2:a,y2:b,stroke:'rgba(0,168,255,.2)'}));
-    const[lx,ly]=pt(i,R+26);const t=el('text',{x:lx,y:ly,fill:'#94A3B8','font-size':13,'text-anchor':'middle','dominant-baseline':'middle'});t.textContent=k[0];s.appendChild(t);
-  });
-  s.appendChild(el('polygon',{points:SKILLS.map((k,i)=>pt(i,R*k[1]/100).join(',')).join(' '),fill:'rgba(157,78,221,.3)',stroke:'#9D4EDD','stroke-width':2}));
-  SKILLS.forEach((k,i)=>{const[a,b]=pt(i,R*k[1]/100);s.appendChild(el('circle',{cx:a,cy:b,r:4,fill:'#00A8FF'}))});
 })();
 
 /* ========= Page 2: pillars ========= */
@@ -333,139 +683,199 @@ function focusPillar(i,toggle){
 pillars.forEach(p=>p.addEventListener('click',()=>focusPillar(+p.dataset.i,true)));
 nodes.forEach(n=>n.addEventListener('click',()=>{focusPillar(+n.dataset.i,false);pillars[+n.dataset.i].scrollIntoView({behavior:'smooth',block:'center'})}));
 
-/* ========= Page 3: simulator ========= */
-const CASES=[
- {lv:'LEVEL 1 · 小型破口',title:'員工點了釣魚信／使用弱密碼',small:'未落實社交工程演練與多因素驗證（MFA）。',
-  case:'Colonial Pipeline 勒索軟體事件（2021）',
-  steps:[['小','一組舊 VPN 帳號密碼外洩，且該帳號未啟用 MFA，攻擊者得以登入內網。'],
-         ['中','勒索軟體加密 IT 系統，公司為安全起見主動關閉輸油管線營運。'],
-         ['大','美國東岸燃油供應中斷約 6 天，引發搶購與油價上漲、多地進入緊急狀態。']],
-  stats:[['4.4M USD','支付贖金（報導數字）'],['約 6 天','輸油管線停運']],
-  take:'一道「帳號＋MFA」的基本控制，就能擋下最初的入口。承諾書與內控應把 MFA 列為遠端存取的最低要求。'},
- {lv:'LEVEL 2 · 中型破口',title:'合約未規範第三方系統權限與弱點修補',small:'外包廠商連線權限過度開放，缺乏資安承諾書約束。',
-  case:'Target 資料外洩案（2013）',
-  steps:[['小','駭客先取得空調（HVAC）承包商的憑證，再由廠商入口進入 Target 網路。'],
-         ['中','攻擊者橫向移動至收銀（POS）系統並植入惡意程式。'],
-         ['大','約 4,000 萬張信用／金融卡資料外洩，另有大量顧客個資外洩；執行長離職，公司承擔鉅額調查、訴訟與和解成本。']],
-  stats:[['約 4,000 萬','受影響支付卡'],['約 2.92 億 USD','公司揭露之累計相關費用（部分由保險抵銷）']],
-  take:'供應商的風險就是你的風險。需明定廠商存取範圍、網路隔離、最小權限與稽核權利，這正是資安承諾書的價值。'},
- {lv:'LEVEL 3 · 毀滅性破口',title:'缺乏備援、基本防護與應變計畫',small:'抱持僥倖心態，未建立資安管理制度與事件應變流程。',
-  case:'AMCA 個資外洩事件（2018–2019）',
-  steps:[['小','債務催收服務商 AMCA 的系統遭入侵，且長時間未被察覺。'],
-         ['中','多家大型檢驗機構的病患資料經由 AMCA 外洩，總計約 2,000 萬人以上受影響。'],
-         ['大','客戶終止合作、面臨集體訴訟與調查，AMCA 母公司於 2019 年 6 月聲請破產保護（Chapter 11）。']],
-  stats:[['2,000 萬+','受影響病患（報導數字）'],['破產保護','母公司 Chapter 11']],
-  take:'AMCA 同時是「第三方」與「資料處理者」：客戶若未事先約定資安要求與通報機制，損害會沿著供應鏈擴散。'}
-];
-const simBtns=document.getElementById('simBtns'),simOut=document.getElementById('simOut');
+/* ========= Page 3: 駭客入侵模擬 ========= */
 const mk=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e};
-CASES.forEach((c,i)=>{
-  const b=mk('button','glass sim-btn');
-  b.append(mk('div','lv',c.lv),mk('h3',null,c.title),mk('small',null,c.small));
-  b.addEventListener('click',()=>runSim(i,b));
-  simBtns.appendChild(b);
+const HK_CASES=[
+ {k:'2026 · 加密貨幣交易所',t:'幣安熱錢包遭竊案',small:'一台工程師筆電，掏空 63 億美元',
+  say:'一封面試邀請，就夠我進門了。',
+  steps:[
+   ['你是怎麼被盜的？',['你是幣安的一名工程師，收到一個看起來很不錯的面試機會。面試過程中，你的電腦被悄悄植入了惡意程式，而你完全沒有察覺。','駭客透過你的電腦取得內部權限，冒用公司的簽章服務。短短約 20 分鐘，十條區塊鏈上的熱錢包被一掃而空。']],
+   ['公司怎麼了？',['用戶突然發現帳戶無法提領，人心惶惶。公司只能緊急暫停提領，四處請求協助，凍結、攔截約 28.5 億美元的資產。','美國聯邦調查局出面證實是北韓駭客所為。一次「面試」，讓公司登上全球新聞頭條。']],
+   ['後來呢？',['公司得自掏腰包，用超過 63.4 億美元填補用戶的損失，還要跑到法院追討被偷走的資產。','律師開始研究用戶能不能求償、監管機關該不該介入；公司也只能請外部資安團隊，重新檢查整套防線。']],
+   ['最後損失了多少錢？','約 63 億美元','有紀錄以來最大的加密貨幣竊案'],
+   ['法遵觀點｜怎樣才能不輸？',['入口不是系統漏洞，而是「人」與「權限」。內規與合約應約定：端點防護、關鍵操作多人簽核、權限最小化、對外聯繫的社交工程防範，以及事件通報時限與證據保全義務。']]
+  ],
+  lose:'哈哈，你輸了。',
+  link:'https://shattered.io/binance-hack-aftermath-6-34b-covered-1-2b-seized-safu-dec-14/'},
+ {k:'2018 · 半導體設備',t:'台積電機台中毒事件',small:'一台沒掃毒的新機台，停擺多座晶圓廠',
+  say:'你們的供應商，替我把門打開了。',
+  steps:[
+   ['你是怎麼中毒的？',['供應商送來一台全新的機台，大家急著讓它上線，沒有先隔離、確認沒有病毒，就直接接上了公司網路。','沒人知道，這台機台交貨時就已經帶著 WannaCry 變種病毒。一接上網路，病毒就開始在廠內擴散。']],
+   ['公司怎麼了？',['那天晚上，晶圓廠的機台一台接一台當機、不停重新開機，連自動化物料搬運系統也跟著出問題，台灣多個廠區受到波及。','工程師花了三天才讓所有機台恢復正常，業務則得一一向客戶說明出貨延遲。']],
+   ['後來呢？',['公司公開說明，原因是新機台安裝時的作業疏失，並承受全球客戶對供應鏈安全的信任壓力。','事後全面檢討供應商與設備資安，主導推動全球第一個半導體設備資安標準（SEMI E187），要求設備商交機前都要通過資安把關。']],
+   ['最後損失了多少錢？','約新台幣 26 億元','只因為一台新機台沒有先掃毒'],
+   ['法遵觀點｜怎樣才能不輸？',['設備與軟體交付前的資安義務必須寫進合約：出廠前掃毒與修補、入廠隔離檢測、符合 SEMI E187 等標準，以及違約時的損害賠償責任。這正是資安承諾書要守住的第一道門。']]
+  ],
+  lose:'一台機台，就夠了。',
+  link:'https://www.bankinfosecurity.com/chipmaker-tsmc-wannacry-attack-could-cost-us170-million-a-11285'}
+];
+/* --- 音效（Web Audio，自動合成，不需外部檔案）--- */
+let hkSoundOn=true,actx=null;
+function ac(){if(!actx){try{actx=new (window.AudioContext||window.webkitAudioContext)()}catch(e){}}if(actx&&actx.state==='suspended')actx.resume();return actx}
+function tone(f1,f2,dur,type,vol,delay){const c=ac();if(!c||!hkSoundOn)return;const t=c.currentTime+(delay||0);const o=c.createOscillator(),g=c.createGain();o.type=type||'square';o.frequency.setValueAtTime(f1,t);o.frequency.exponentialRampToValueAtTime(f2,t+dur);g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(vol||.08,t+.02);g.gain.exponentialRampToValueAtTime(0.0001,t+dur);o.connect(g).connect(c.destination);o.start(t);o.stop(t+dur+.05)}
+function noise(dur,vol,delay){const c=ac();if(!c||!hkSoundOn)return;const t=c.currentTime+(delay||0);const len=Math.floor(c.sampleRate*dur),buf=c.createBuffer(1,len,c.sampleRate),d=buf.getChannelData(0);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*(1-i/len);const src=c.createBufferSource();src.buffer=buf;const g=c.createGain();g.gain.value=vol||.12;const f=c.createBiquadFilter();f.type='bandpass';f.frequency.value=1800;src.connect(f).connect(g).connect(c.destination);src.start(t)}
+function sfxAttack(){noise(.35,.18,0);tone(70,40,1.2,'sawtooth',.12,0);for(let i=0;i<3;i++){tone(880,440,.28,'square',.06,.2+i*.36);tone(440,880,.18,'square',.05,.38+i*.36)}}
+function sfxStep(){tone(1200,1600,.07,'square',.04,0);noise(.05,.05,0)}
+function sfxBig(){tone(160,50,.6,'sawtooth',.12,0);noise(.25,.12,0)}
+const hkSound=document.getElementById('hkSound');
+hkSound.addEventListener('click',()=>{hkSoundOn=!hkSoundOn;hkSound.textContent=hkSoundOn?'🔊 音效：開':'🔇 音效：關';hkSound.setAttribute('aria-pressed',hkSoundOn)});
+function sfxLose(){[392,370,349,330].forEach((f,i)=>tone(f,f*.98,.26,'square',.07,i*.28));tone(311,110,1.1,'square',.07,1.12)}
+const hkLose=document.getElementById('hkLose');
+function youLose(c,d){
+  d.classList.add('stamped');sfxLose();
+  hkLose.classList.remove('on');void hkLose.offsetWidth;hkLose.classList.add('on');
+  hkStage.classList.remove('attack');void hkStage.offsetWidth;hkStage.classList.add('attack');
+  hkTimers.push(setTimeout(()=>hkStage.classList.remove('attack'),1600));
+  hkSay.textContent=c.lose;hkSay.classList.add('on');
+}
+/* --- 模擬流程 --- */
+const hkStage=document.getElementById('hkStage'),hkCases=document.getElementById('hkCases'),hkOut=document.getElementById('hkOut'),hkSay=document.getElementById('hkSay');
+let hkTimers=[];
+HK_CASES.forEach((c,i)=>{
+  const b=mk('button','hk-case');b.type='button';
+  b.append(mk('span','k',c.k),mk('b',null,c.t),mk('small',null,c.small));
+  b.addEventListener('click',()=>runHack(i,b));
+  hkCases.appendChild(b);
 });
-let simTimers=[];
-function runSim(i,btn){
-  simTimers.forEach(clearTimeout);simTimers=[];
-  [...simBtns.children].forEach(b=>b.classList.toggle('on',b===btn));
-  const c=CASES[i];simOut.innerHTML='';
-  document.body.classList.add('shake');setTimeout(()=>document.body.classList.remove('shake'),500);
-  simOut.appendChild(mk('div','alert-bar','⚠ 偵測到異常活動 · INTRUSION DETECTED'));
-  simOut.appendChild(mk('div','sub','真實案例對照：'+c.case));
-  const chain=mk('div','chain');chain.style.marginTop='12px';simOut.appendChild(chain);
-  c.steps.forEach((s,k)=>{
-    const d=mk('div','step s'+(k+1));d.append(mk('b','l','STAGE '+(k+1)+' · '+s[0]),mk('span',null,s[1]));chain.appendChild(d);
-    simTimers.push(setTimeout(()=>d.classList.add('show'),700+k*900));
+const HK_IDLE='選擇一個案例，啟動入侵模擬';
+function hkClear(){hkTimers.forEach(clearTimeout);hkTimers=[];clearInterval(hkCount)}
+let hkCount=null;
+function inView(el,frac){const r=el.getBoundingClientRect();return r.height>0&&r.top<innerHeight*frac&&r.bottom>60}
+function resetGame(){
+  hkClear();
+  [...hkCases.children].forEach(b=>b.classList.remove('on'));
+  hkOut.innerHTML='';const idle=mk('div','hk-idle');idle.append(mk('span','up','▲'),document.createTextNode(HK_IDLE));hkOut.appendChild(idle);
+  hkSay.textContent='再來一局？';hkSay.classList.add('on');
+  hkTimers.push(setTimeout(()=>hkSay.classList.remove('on'),3000));
+  const r=hkStage.getBoundingClientRect();
+  if(r.height>0&&r.top<0)window.scrollTo({top:r.top+scrollY-12,behavior:'smooth'});
+}
+function startRestart(){
+  let n=12;
+  const bar=mk('div','hk-restart');const txt=mk('span',null,'');const btn=mk('button',null,'立即重來');btn.type='button';
+  btn.addEventListener('click',resetGame);bar.append(txt,btn);hkOut.appendChild(bar);
+  const upd=()=>{txt.textContent='⟳ 遊戲將在 '+n+' 秒後自動重新開始'};upd();
+  hkCount=setInterval(()=>{n--;if(n<=0){resetGame()}else upd()},1000);
+}
+function runHack(i,btn){
+  hkClear();
+  [...hkCases.children].forEach(b=>b.classList.toggle('on',b===btn));
+  const c=HK_CASES[i];
+  hkStage.classList.remove('attack');void hkStage.offsetWidth;hkStage.classList.add('attack');
+  hkTimers.push(setTimeout(()=>hkStage.classList.remove('attack'),1600));
+  sfxAttack();
+  hkSay.classList.remove('on');hkSay.textContent='';
+  let n=0;const typeSay=()=>{hkSay.classList.add('on');hkSay.textContent=c.say.slice(0,++n);if(n<c.say.length)hkTimers.push(setTimeout(typeSay,55))};
+  hkTimers.push(setTimeout(typeSay,300));
+  hkOut.innerHTML='';
+  hkOut.appendChild(mk('div','hk-alert','⚠ 偵測到入侵 · '+c.t));
+  const wrap=mk('div','hk-steps');hkOut.appendChild(wrap);
+  const els=c.steps.map(st=>{
+    const isLoss=st[0].includes('損失'),isLaw=st[0].includes('法遵');
+    const d=mk('div','hk-step'+(isLaw?' hklaw':'')+(isLoss?' loss':''));d.appendChild(mk('b','l',st[0]));
+    if(isLoss){const amt=mk('div','amt');amt.append(mk('strong','big',st[1]),mk('span','stamp','YOU LOSE'));d.append(amt,mk('div','sm',st[2]))}
+    else st[1].forEach(x=>d.appendChild(mk('p',null,x)));
+    d.isLoss=isLoss;wrap.appendChild(d);return d;
   });
-  simTimers.push(setTimeout(()=>{
-    const st=mk('div','stats');
-    c.stats.forEach(s=>{const d=mk('div');d.append(mk('strong','big',s[0]),document.createTextNode(s[1]));st.appendChild(d)});
-    simOut.appendChild(st);
-    const t=mk('div','takeaway');t.append(mk('b',null,'法遵觀點：'),document.createTextNode(c.take));simOut.appendChild(t);
-  },700+c.steps.length*900));
+  const hint=mk('div','hk-scroll','↓ 往下滑，看看你損失了多少');
+  const a=mk('a','hk-src','閱讀原文 ↗');a.href=c.link;a.target='_blank';a.rel='noopener';
+  const lossEl=els.find(e=>e.isLoss);wrap.insertBefore(hint,lossEl);hkOut.append(a);
+  let idx=0;
+  const tick=()=>{
+    if(idx>=els.length){hint.remove();a.classList.add('show');hkTimers.push(setTimeout(startRestart,1500));return}
+    const d=els[idx];
+    // 損失金額：要滑到畫面中段才揭曉並觸發 YOU LOSE
+    if(!inView(d,d.isLoss?0.72:0.92)){hint.style.display=d.isLoss?'block':'none';hkTimers.push(setTimeout(tick,200));return}
+    d.classList.add('show');idx++;
+    if(d.isLoss){hint.remove();sfxBig();hkTimers.push(setTimeout(()=>youLose(c,d),600));hkTimers.push(setTimeout(tick,3400))}
+    else{sfxStep();hkTimers.push(setTimeout(tick,900))}
+  };
+  hint.style.display='none';
+  hkTimers.push(setTimeout(tick,1000));
 }
 
-/* ========= Law radar =========
-   LAW_FEED_URL：若有公開的法規新聞 RSS，填入網址即可自動拉取最新項目（經 rss2json）。
-   留空或失敗時，使用下方內建資料。 */
-const LAW_FEED_URL='';
-const LAW_UPDATED='2026-12-15';
+/* ========= 全球資安法規雷達（橘色）========= */
+const LAW_UPDATED='2026-12-16';
 const LAWS=[
- {cc:'EU',name:'NIS2 指令（Directive (EU) 2022/2555）',sum:'擴大適用的重要／關鍵實體範圍，要求供應鏈安全、事件通報與管理層責任，違規可處高額罰鍰。各會員國已陸續轉換為國內法。'},
- {cc:'EU',name:'網路韌性法（Cyber Resilience Act）',sum:'要求含數位元素的產品全生命週期具備資安設計。弱點與事件通報義務自 2026 年 9 月起適用，主要義務預計自 2027 年 12 月起適用。'},
- {cc:'US',name:'SEC 資安事件揭露規則',sum:'上市公司須在判定重大資安事件後，於 4 個營業日內以 8-K 揭露（Item 1.05），並在年報（10-K）說明資安風險管理與治理。'},
- {cc:'TW',name:'資通安全管理法與相關子法',sum:'規範公務機關與特定非公務機關的資安責任，含資安長、事件通報與應變、委外廠商管理等。修法與子法動態請持續追蹤全國法規資料庫。'}
+ {cc:'EU',full:'歐盟',en:'NIS2 Directive (EU) 2022/2555',zh:'網路與資訊系統安全指令第二版（NIS2）',upd:'2026-07',
+  p:[['法規重點','擴大關鍵與重要實體的適用範圍，要求供應鏈安全、事件通報與管理層責任。'],
+     ['最新動態','執委會 2026 年 1 月提出修正案（含勒索軟體通報等新義務）；7 月將未完成轉換的愛、西、法、荷四國移送歐盟法院。'],
+     ['企業影響','受規範客戶會要求供應商簽署資安條款並配合通報；跨國營運須留意各國轉換差異。']],
+  link:'https://www.hunton.com/privacy-and-cybersecurity-law-blog/european-commission-refers-four-member-states-to-cjeu-over-nis2-transposition-delays'},
+ {cc:'EU',full:'歐盟',en:'Cyber Resilience Act, Regulation (EU) 2024/2847',zh:'網路韌性法（CRA）',upd:'2026-09',
+  p:[['法規重點','在歐盟銷售的硬體與軟體產品，須在設計到維護的全生命週期符合資安要求。'],
+     ['最新新增','2026 年 9 月 11 日起，製造商須透過 ENISA 單一通報平台通報遭利用的弱點與嚴重事件；主要資安要求自 2027 年 12 月 11 日起適用。'],
+     ['企業影響','電腦與周邊等硬體製造商須建立通報流程，並要求上游零組件與軟體供應商配合弱點揭露。']],
+  link:'https://www.enisa.europa.eu/cra-srp/'},
+ {cc:'US',full:'美國',en:'SEC Cybersecurity Risk Management, Strategy, Governance, and Incident Disclosure Rule',zh:'SEC 資安風險管理與事件揭露規則',upd:'2026-11',
+  p:[['法規重點','上市公司判定重大資安事件後 4 個營業日內以 Form 8-K（Item 1.05）揭露，年報須說明資安治理。'],
+     ['最新動態','產業團體請願廢除 Item 1.05，SEC 於 2026 年初啟動 Regulation S-K 檢討，但截至 2026 年 11 月尚未提出修正，規則仍有效。'],
+     ['企業影響','供應美國上市公司的廠商，發生事件時須能快速提供資訊，協助客戶判斷是否重大。']],
+  link:'https://www.sec.gov/comments/4-856/4-856.htm'},
+ {cc:'TW',full:'台灣',en:'Cyber Security Management Act',zh:'資通安全管理法',upd:'2026-01',
+  p:[['法規重點','規範公務機關與特定非公務機關的資安維護計畫、事件通報與應變。'],
+     ['最新修改','2025 年 9 月修正公布、12 月 1 日施行：主管機關改為數位發展部，特定非公務機關須設資安長，未通報事件最高罰新台幣 1,000 萬元；施行細則於 2026 年 1 月修正發布。'],
+     ['企業影響','委外業務須選任適當受託者，受託者須具完善資安管理或通過第三方驗證，並以書面契約載明權利義務與違約責任。']],
+  link:'https://www.ey.gov.tw/achievement/8C9B9768344B3F0B'}
 ];
 const lawGrid=document.getElementById('lawGrid'),lawFilters=document.getElementById('lawFilters');
-let lawData=LAWS,lawFilter='ALL';
+let lawFilter='ALL';
 function renderLaws(){
   lawGrid.innerHTML='';
-  lawData.filter(l=>lawFilter==='ALL'||l.cc===lawFilter).slice(0,4).forEach(l=>{
-    const a=mk('article','glass law');const h=mk('div');h.append(mk('span','cc',l.cc));
-    a.append(h,mk('h3',null,l.name),mk('p',null,l.sum));
-    if(l.link){const k=mk('a',null,'閱讀原文 ↗');k.href=l.link;k.target='_blank';k.rel='noopener';k.style.fontSize='13px';a.appendChild(k)}
+  LAWS.filter(l=>lawFilter==='ALL'||l.cc===lawFilter).forEach(l=>{
+    const a=mk('article','card law');
+    const m=mk('div','meta');m.appendChild(mk('span','chip',l.cc+' '+l.full));a.appendChild(m);
+    a.append(mk('span','en',l.en),mk('h3',null,l.zh),mk('div','upd','更新時間：'+l.upd));
+    l.p.forEach(([k,v])=>{const p=mk('p');p.append(mk('b',null,k+'｜'),document.createTextNode(v));a.appendChild(p)});
+    const b=mk('a','btn','資料來源 ↗');b.href=l.link;b.target='_blank';b.rel='noopener';a.appendChild(b);
     lawGrid.appendChild(a);
   });
 }
 function renderLawFilters(){
   lawFilters.innerHTML='';
-  ['ALL',...new Set(lawData.map(l=>l.cc))].forEach(cc=>{
-    const b=mk('button',cc===lawFilter?'on':'',cc==='ALL'?'全部':cc);
+  [['ALL','全部'],['EU','EU 歐盟'],['US','US 美國'],['TW','TW 台灣']].forEach(([cc,label])=>{
+    const b=mk('button',cc===lawFilter?'on':'',label);
     b.addEventListener('click',()=>{lawFilter=cc;renderLawFilters();renderLaws()});lawFilters.appendChild(b);
   });
 }
 renderLawFilters();renderLaws();
-document.getElementById('lawStatus').textContent='內建資料庫 · 最後整理：'+LAW_UPDATED;
-async function loadLaws(){
-  if(!LAW_FEED_URL)return;
-  try{
-    const r=await fetch('https://api.rss2json.com/v1/api.json?rss_url='+encodeURIComponent(LAW_FEED_URL));
-    const j=await r.json();if(j.status!=='ok'||!j.items.length)throw 0;
-    lawData=j.items.slice(0,4).map(it=>({cc:'NEWS',name:it.title,sum:(it.description||'').replace(/<[^>]+>/g,'').slice(0,110)+'…',link:it.link}));
-    lawFilter='ALL';renderLawFilters();renderLaws();
-    document.getElementById('lawDot').classList.remove('off');
-    document.getElementById('lawStatus').textContent='即時同步 · '+new Date().toLocaleString('zh-TW');
-  }catch(e){}
-}
-loadLaws();
+document.getElementById('lawStatus').textContent='資料整理：'+LAW_UPDATED;
 
-/* ========= Incident war-room ========= */
-const FALLBACK_INC=[
- {t:'Change Healthcare 勒索軟體攻擊（2024）',m:'醫療／支付處理 · 勒索軟體 · 遠端存取入口缺乏 MFA',d:'美國大型醫療支付平台遭攻擊，全美處方與理賠流程中斷多日，影響人數達上億人，母公司揭露相關成本達數十億美元等級。'},
- {t:'MOVEit 檔案傳輸軟體零時差攻擊（2023）',m:'跨產業 · 供應鏈攻擊 · SQL Injection 零時差',d:'Cl0p 利用檔案傳輸產品漏洞，一次波及數千個組織與數千萬人資料，凸顯第三方軟體與弱點修補管理的重要性。'},
- {t:'Colonial Pipeline 勒索軟體事件（2021）',m:'能源 · 勒索軟體 · 舊 VPN 帳號未啟用 MFA',d:'美國東岸主要輸油管線停運約 6 天，公司支付約 440 萬美元贖金。'},
- {t:'Target 資料外洩（2013）',m:'零售 · 第三方憑證竊取 · POS 惡意程式',d:'透過空調承包商憑證入侵，約 4,000 萬張支付卡資料外洩，公司揭露累計相關費用約 2.92 億美元。'}
+/* ========= 資安事件戰情室：近 5 年（2022–2026）公開損失金額前四大 ========= */
+const INCIDENTS=[
+ {rank:'#1',year:'2026',ind:'加密貨幣交易所',t:'Binance 熱錢包遭竊案',loss:'約 63 億美元',ln:'遭竊資產金額（史上最大加密貨幣竊案）',
+  atk:'FBI 歸咎北韓駭客。攻擊者以假求職面試在工程師電腦植入惡意程式，再濫用內部簽章服務，約 20 分鐘內清空多條區塊鏈上的熱錢包。',
+  imp:'Binance 一度暫停提領，凍結攔截約 28.5 億美元，並動用準備金填補用戶損失。',
+  rep:'全球最大交易所遭史上最大竊案，引發市場對交易所託管安全的信任危機。',
+  link:'https://www.bleepingcomputer.com/news/security/fbi-links-63-billion-binance-crypto-heist-to-north-korean-hackers/'},
+ {rank:'#2',year:'2024',ind:'醫療理賠處理',t:'Change Healthcare 勒索軟體攻擊',loss:'約 30.9 億美元',ln:'母公司 UnitedHealth 揭露之 2024 年總成本',
+  atk:['2024 年 2 月 12 日，駭客以外洩的帳號密碼登入 Change Healthcare 的 Citrix 遠端存取入口，而該入口沒有啟用多因素驗證（MFA）。','入侵後在系統內橫向移動並竊取資料，2 月 21 日部署 ALPHV／BlackCat 勒索軟體加密系統；執行長在國會作證時證實支付了 2,200 萬美元贖金。'],
+  imp:'全美處方與理賠流程大亂，約 1.9 億人資料受影響；母公司提供醫療機構約 90 億美元貸款周轉。',
+  rep:'美國醫院協會稱其為美國醫療體系史上最嚴重的同類事件，並面臨多件集體訴訟。',
+  link:'https://www.healthcaredive.com/news/unitedhealth-unh-2024-record-revenue/737477/'},
+ {rank:'#3',year:'2025',ind:'汽車製造',t:'Jaguar Land Rover 網路攻擊',loss:'約 19 億英鎊',ln:'英國 Cyber Monitoring Centre 估計之經濟損失',
+  atk:'網路攻擊（勒索軟體）癱瘓 JLR 的 IT 與生產系統。',
+  imp:'工廠自 2025 年 9 月 1 日起停產約五週，衝擊超過 5,000 個供應鏈相關組織。',
+  rep:'被評為英國史上經濟損失最大的資安事件，品牌與供應鏈信任雙雙受創。',
+  link:'https://www.theregister.com/2025/10/22/jaguar_lander_rover_cost/'},
+ {rank:'#4',year:'2025',ind:'加密貨幣交易所',t:'Bybit 冷錢包遭竊案',loss:'約 15 億美元',ln:'遭竊資產金額（FBI 公告）',
+  atk:'北韓駭客以近乎一模一樣的假介面欺騙簽署者（盲簽攻擊），劫持例行冷錢包轉帳。',
+  imp:'約 15 億美元以太幣被轉走，事後僅 3% 凍結追回。',
+  rep:'事件曝光後整體加密貨幣價格下跌，投資人對交易所安全的疑慮升高。',
+  link:'https://www.ic3.gov/PSA/2025/psa250226'}
 ];
 const incGrid=document.getElementById('incGrid');
-function renderInc(list,live){
-  incGrid.innerHTML='';
-  list.slice(0,4).forEach(x=>{
-    const a=mk('article','glass inc');a.appendChild(mk('div','meta',x.m));
-    const h=mk('h3');
-    if(x.link){const k=mk('a',null,x.t);k.href=x.link;k.target='_blank';k.rel='noopener';h.appendChild(k)}else h.textContent=x.t;
-    a.append(h);if(x.d)a.appendChild(mk('p',null,x.d));
-    incGrid.appendChild(a);
-  });
-  document.getElementById('incDot').classList.toggle('off',!live);
-}
-renderInc(FALLBACK_INC,false);
-document.getElementById('incStatus').textContent='精選歷史案例（備援資料）';
-(async function(){
-  try{
-    const ctl=new AbortController();setTimeout(()=>ctl.abort(),6000);
-    const r=await fetch('https://api.rss2json.com/v1/api.json?rss_url='+encodeURIComponent('https://feeds.feedburner.com/TheHackersNews'),{signal:ctl.signal});
-    const j=await r.json();if(j.status!=='ok'||!j.items||!j.items.length)throw 0;
-    renderInc(j.items.slice(0,4).map(it=>({
-      t:it.title,link:it.link,
-      m:'The Hacker News · '+(it.pubDate?it.pubDate.slice(0,10):''),
-      d:(it.description||'').replace(/<[^>]+>/g,'').trim().slice(0,120)+'…'
-    })),true);
-    document.getElementById('incStatus').textContent='即時同步 The Hacker News · '+new Date().toLocaleString('zh-TW');
-  }catch(e){
-    document.getElementById('incStatus').textContent='即時來源暫時無法連線，顯示精選歷史案例（備援資料）';
-  }
-})();
+INCIDENTS.forEach(x=>{
+  const a=mk('article','card inc');
+  const m=mk('div','meta');m.append(mk('span','chip rank',x.rank),mk('span','chip',x.year+' 年'),mk('span','chip',x.ind));
+  a.append(m,mk('h3',null,x.t),mk('strong','loss',x.loss),mk('span','ln',x.ln));
+  const f=mk('div','facts');
+  [['攻擊方式',x.atk],['造成影響',x.imp],['商譽影響',x.rep]].forEach(([k,v])=>{const d=mk('div');d.appendChild(mk('b',null,k));[].concat(v).forEach((t,i)=>{const sp=mk('span',null,t);sp.style.display='block';if(i)sp.style.marginTop='6px';d.appendChild(sp)});f.appendChild(d)});
+  a.appendChild(f);
+  const b=mk('a','btn dark','閱讀原文 ↗');b.href=x.link;b.target='_blank';b.rel='noopener';a.appendChild(b);
+  incGrid.appendChild(a);
+});
+document.getElementById('incStatus').textContent='近 5 年（2022–2026）公開損失金額前四大 · 資料整理：2026-12-16';
 </script>
 </body>
 </html>
